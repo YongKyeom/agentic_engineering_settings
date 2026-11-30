@@ -27,6 +27,42 @@ def read_json(path: Path) -> dict:
     return json.loads(path.read_text()) if path.exists() else {}
 
 
+def configure_antigravity(rtk: str, serena: str, backup: Path) -> None:
+    """저장소의 지침과 스킬을 복사하고 Antigravity 전역 설정을 병합한다."""
+    repo = Path(__file__).resolve().parent.parent
+    home = Path.home() / ".gemini"
+    config = home / "config"
+    skills = config / "skills"
+    hooks_path = config / "hooks.json"
+    mcp_path = config / "mcp_config.json"
+    sources = sorted(path.parent for path in (repo / "skills").glob("*/SKILL.md"))
+    destinations = [home, config, skills, home / "AGENTS.md", home / "RTK.md", hooks_path, mcp_path]
+    for source in sources:
+        destination = skills / source.name
+        destinations.extend([destination, *destination.rglob("*")])
+    for destination in destinations:
+        if destination.is_symlink():
+            raise SystemExit(f"Remove the symbolic link before installing: {destination}")
+
+    hooks = read_json(hooks_path)
+    hooks["rtk-rewrite"] = {"PreToolUse": [{"matcher": "run_command", "hooks": [
+        {"type": "command", "command": f"{shlex.quote(rtk)} hook antigravity", "timeout": 10},
+    ]}]}
+    mcp = read_json(mcp_path)
+    mcp.setdefault("mcpServers", {}).setdefault("serena", {}).update({
+        "command": serena,
+        "args": ["start-mcp-server", "--context=antigravity", "--open-web-dashboard", "false"],
+    })
+
+    instructions = (repo / "AGENTS.md").read_text().replace("\n@RTK.md\n", "\n@[RTK usage rules](RTK.md)\n")
+    save(home / "AGENTS.md", instructions, backup)
+    save(home / "RTK.md", (repo / "setup/antigravity-rtk.md").read_text(), backup)
+    for source in sources:
+        shutil.copytree(source, skills / source.name, dirs_exist_ok=True)
+    for path, data in ((hooks_path, hooks), (mcp_path, mcp)):
+        save(path, json.dumps(data, indent=2, ensure_ascii=False) + "\n", backup)
+
+
 def merge_hooks(data: dict, client: str, rtk: str, serena_hooks: str) -> None:
     """관리 대상 hook만 교체하고 사용자 hook과 event 속성을 보존한다."""
     events = data.setdefault("hooks", {})
@@ -65,13 +101,17 @@ def merge_hooks(data: dict, client: str, rtk: str, serena_hooks: str) -> None:
 def main() -> None:
     """선택한 클라이언트에 실행 파일 절대 경로와 전역 설정을 적용한다."""
     selected = sys.argv[1] if len(sys.argv) > 1 else "all"
-    if selected not in {"codex", "claude", "all"}:
-        raise SystemExit("Expected codex, claude, or all")
-    binaries = {name: shutil.which(name) for name in ("rtk", "serena", "serena-hooks")}
+    if selected not in {"codex", "claude", "antigravity", "all"}:
+        raise SystemExit("Expected codex, claude, antigravity, or all")
+    required = ("rtk", "serena") if selected == "antigravity" else ("rtk", "serena", "serena-hooks")
+    binaries = {name: shutil.which(name) for name in required}
     if not all(binaries.values()):
-        raise SystemExit("rtk, serena and serena-hooks must be on PATH")
+        raise SystemExit(f"Required on PATH: {', '.join(required)}")
     backup = Path.home() / ".local/state/agent-setup" / datetime.now().strftime("%Y%m%d-%H%M%S-%f")
     print(f"Backup: {backup}")
+    if selected == "antigravity":
+        configure_antigravity(binaries["rtk"], binaries["serena"], backup)
+        return
     for name in ("codex", "claude"):
         if selected not in {name, "all"}:
             continue

@@ -1,6 +1,6 @@
 # AI Agent Settings
 
-Codex / Claude Code 개발환경을 다른 머신에서도 같은 방식으로 재현하기 위한 설정 저장소.
+Codex, Claude Code, Antigravity CLI 개발환경을 새 머신에서 재현하기 위한 설정 저장소.
 
 ## 핵심 목적
 
@@ -14,13 +14,14 @@ Codex / Claude Code 개발환경을 다른 머신에서도 같은 방식으로 �
 
 ```text
 .
-├── AGENTS.md               # 전역 AI agent 운영 규칙 (Codex용)
+├── AGENTS.md               # Codex와 Antigravity의 전역 지침 원본
 ├── CLAUDE.md               # 전역 AI agent 운영 규칙 (Claude Code용)
 ├── README.md               # 이 파일
 ├── setup/
 │   ├── claude-code.md      # Claude Code 셋업 가이드
 │   ├── claude-code.sh      # Claude Code 자동 셋업 스크립트
 │   ├── codex.sh            # Codex 자동 셋업 스크립트
+│   ├── antigravity.sh      # Antigravity CLI와 전역 설정 설치
 │   ├── dev-env.sh          # 개발 환경 셋업 스크립트 (shell + tmux)
 │   ├── herdr.sh            # Herdr TUI, zsh·이동 키·agent 연동
 │   ├── configure-herdr.py  # Herdr 설정 병합과 공식 Markdown 설치
@@ -60,7 +61,12 @@ cd agent_settings
 # 2. Codex (Claude Code 대신)
 ./setup/codex.sh
 ./setup/codex.sh --with-slidev
+
+# 또는 Antigravity CLI만 설치 (macOS, Homebrew 필요)
+./setup/antigravity.sh
 ```
+
+Antigravity만 사용한다면 clone 후 `./setup/antigravity.sh`부터 실행하면 된다. 공통 셸 환경이나 Codex·Claude Code 설치는 필요 없다. [Antigravity 셋업 가이드](setup/README.md#antigravity-cli).
 
 `dev-env.sh`는 `~/.zshrc`, `~/.tmux.conf`, `~/.p10k.zsh`를 항상 repo 기준으로 덮어쓴다. 기존 설정이 있어도 그대로 덮어씌워진다.
 
@@ -68,7 +74,7 @@ cd agent_settings
 
 Codex 셋업은 모델별 이모지와 컨텍스트 칸 게이지가 있는 Workspace statusline도 전역 설치하고 선택한다. 재시작하면 모든 프로젝트에서 사용한다. 상태줄만 설치·갱신하려면 `rtk proxy uv run setup/configure-statusline.py`를 실행한다. 표시 항목과 복구 방법은 [상태줄 가이드](setup/README.md#codex-커스텀-상태줄)를 참고한다.
 
-두 agent 셋업은 Herdr TUI도 설치한다. Herdr만 설정하려면 `./setup/herdr.sh`를 실행한다. 새 zsh에서 `herdr`를 입력하면 현재 프로젝트별 세션을 자동 선택하고, 첫 터미널은 실행한 경로에서 시작한다. 같은 프로젝트에 재접속하면 기존 패널을 복원한다. 기본 셸은 zsh이며 `prefix+h/j/k/l` 및 `prefix+방향키`로 이동한다. 공식 `herdr --skill` Markdown과 환경 감지 규칙을 Codex·Claude 전역 지침에 연결한다. 상세 설정과 확인 방법은 [Herdr 가이드](setup/README.md#herdr-터미널과-agent-연동)를 참고한다.
+Codex와 Claude Code 셋업은 Herdr TUI도 설치한다. Herdr만 설정하려면 `./setup/herdr.sh`를 실행한다. 새 zsh에서 `herdr`를 입력하면 현재 프로젝트별 세션을 자동 선택하고, 첫 터미널은 실행한 경로에서 시작한다. 같은 프로젝트에 재접속하면 기존 패널을 복원한다. 기본 셸은 zsh이며 `prefix+h/j/k/l` 및 `prefix+방향키`로 이동한다. 공식 `herdr --skill` Markdown과 환경 감지 규칙을 Codex·Claude 전역 지침에 연결한다. 상세 설정과 확인 방법은 [Herdr 가이드](setup/README.md#herdr-터미널과-agent-연동)를 참고한다.
 
 스크립트는 자동화 가능한 부분만 처리한다. Claude Dashboard 플러그인 설치 등 수동 단계는 셋업 가이드 참고.
 

@@ -12,6 +12,8 @@
 | `claude-code.sh` | Claude Code 전역 설정, custom skills, Codex plugin, 기본 settings, alias를 설치한다. |
 | `claude-code.md` | Claude Code 셋업 세부 가이드. Dashboard plugin처럼 수동 확인이 필요한 내용도 포함한다. |
 | `codex.sh` | Codex 전역 지침, custom skills, RTK, Serena, Herdr와 커스텀 상태줄을 설치한다. |
+| `antigravity.sh` | macOS에 Antigravity CLI와 RTK, Serena, 저장소의 전역 지침과 스킬을 설치한다. |
+| `antigravity-rtk.md` | Antigravity 전역 지침에서 불러오는 RTK 문서의 원본. |
 | `configure-statusline.py` | Codex 전역 설정에 상태줄 제공자를 설치하고 기본으로 선택한다. |
 | `statusline.py` | 모델별 이모지와 컨텍스트 칸 게이지를 표시하는 stdio MCP 제공자. |
 | `rtk.sh` | 최신 RTK와 Codex/Claude 전역 native hook을 설치한다. |
@@ -37,6 +39,21 @@
 ```
 
 `dev-env.sh`는 dotfile을 덮어쓰는 것이 의도된 동작이다. 개인 설정을 보존해야 하는 머신에서는 실행 전에 백업한다.
+
+## Antigravity CLI
+
+새 macOS에서 [Homebrew](https://brew.sh/)를 설치한 뒤, clone한 저장소의 루트에서 실행한다. 이 단계에서 `agy`, RTK, uv, Serena가 설치된다. Codex, Claude Code, `dev-env.sh` 없이 실행할 수 있다.
+
+```sh
+./setup/antigravity.sh
+```
+
+- 저장소의 `AGENTS.md`와 RTK 지침을 `~/.gemini/`에 복사한다. `AGENTS.md`는 같은 폴더의 `RTK.md`를 불러온다.
+- 저장소 `skills/`의 각 스킬을 `~/.gemini/config/skills/`에 복사한다. 지침과 스킬은 일반 파일로 설치하므로 설치 뒤 저장소를 옮겨도 사용할 수 있다.
+- `~/.gemini/config/hooks.json`에 `rtk hook antigravity`를 등록하고, `mcp_config.json`에 Antigravity 컨텍스트로 Serena를 등록한다. Codex·Claude용 Serena hook은 해당 클라이언트에서만 사용한다.
+- 재실행하면 저장소의 지침, 스킬 파일, 관리 대상 훅과 MCP를 갱신한다. 다른 훅·MCP·스킬은 보존하며, 변경 전 지침과 JSON은 `~/.local/state/agent-setup/`에 백업한다.
+
+설치 후 `agy`를 실행해 로그인한다. `/skills`, `/hooks`, `/mcp`에서 각각 스킬, RTK 훅, Serena 연결을 확인한다. Serena에 프로젝트가 활성화되어 있지 않으면 첫 대화에서 현재 프로젝트를 활성화하도록 요청한다. [Antigravity CLI 시작 가이드](https://antigravity.google/docs/cli/getting-started), [Serena 연동 문서](https://oraios.github.io/serena/02-usage/030_clients.html#antigravity).
 
 ## Codex 커스텀 상태줄
 

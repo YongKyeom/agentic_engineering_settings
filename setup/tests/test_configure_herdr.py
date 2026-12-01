@@ -122,6 +122,8 @@ class ConfigureHerdrTests(unittest.TestCase):
                 '[terminal]\nnew_cwd = "home"\nkitty_graphics = false\n'
                 '[keys]\nprefix = "ctrl+a"\nfocus_pane_left = "prefix+x"\n'
                 '[[keys.command]]\nkey = "prefix+z"\ntype = "pane"\ncommand = "pwd"\n'
+                '[[keys.command]]\nkey = "prefix+m"\ntype = "pane"\ncommand = "top"\n'
+                '[ui]\npane_scrollbars = true\n[ui.toast]\ndelivery = "terminal"\n'
             )
             codex = home / "custom codex"
             claude = home / "custom claude"
@@ -164,6 +166,28 @@ class ConfigureHerdrTests(unittest.TestCase):
             self.assertEqual(parsed["terminal"]["new_cwd"], "current")
             self.assertEqual(parsed["keys"]["prefix"], "ctrl+a")
             self.assertEqual(parsed["keys"]["command"][0]["command"], "pwd")
+            self.assertEqual(parsed["keys"]["command"][1], {
+                "key": "prefix+m", "type": "popup", "command": "htop", "description": "시스템 리소스 확인",
+            })
+            self.assertEqual(
+                {command["key"]: command["command"] for command in parsed["keys"]["command"][2:]},
+                {
+                    "prefix+shift+m": "ray.plugin-manager.open",
+                    "prefix+shift+s": "herdr-projects.open",
+                    "prefix+shift+f": "persiyanov.reviewr.open",
+                },
+            )
+            self.assertFalse(parsed["onboarding"])
+            self.assertEqual(parsed["ui"], {
+                "tab_bar_position": "top",
+                "pane_scrollbars": False,
+                "pane_borders": "auto",
+                "sidebar_collapsed_mode": "compact",
+                "toast": {"delivery": "system", "delay_seconds": 1},
+                "sound": {"enabled": True},
+            })
+            self.assertEqual(parsed["advanced"]["scrollback_limit_bytes"], 20_000_000)
+            self.assertTrue(parsed["experimental"]["reveal_hidden_cursor_for_cjk_ime"])
             for direction, letter in (("left", "h"), ("down", "j"), ("up", "k"), ("right", "l")):
                 self.assertEqual(parsed["keys"][f"focus_pane_{direction}"], [f"prefix+{letter}", f"prefix+{direction}"])
             self.assertEqual((codex / "HERDR.md").read_text(), OFFICIAL)
@@ -174,6 +198,42 @@ class ConfigureHerdrTests(unittest.TestCase):
             self.assertIn(["herdr", "integration", "install", "codex"], calls)
             self.assertNotIn(["herdr", "integration", "install", "claude"], calls)
             self.assertTrue(list((home / ".local/state/agent-setup").glob("*/config.toml")))
+
+    def test_antigravity_installs_independently_and_backs_up_custom_hooks(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            home = Path(temporary)
+            gemini = home / ".gemini"
+            gemini.mkdir()
+            rules = gemini / "AGENTS.md"
+            rules.write_text("## Instructions\n@[RTK usage rules](RTK.md)\n")
+            config_dir = home / "custom config"
+            config_dir.mkdir()
+            hooks = config_dir / "hooks.json"
+            hooks.write_text('{"rtk-rewrite": {}}')
+            environment = {
+                "ANTIGRAVITY_CLI_CONFIG_DIR": str(config_dir),
+                "HERDR_CONFIG_PATH": str(home / "herdr.toml"),
+                "ZDOTDIR": str(home),
+            }
+            with (
+                patch.dict(os.environ, environment),
+                patch.object(Path, "home", return_value=home),
+                patch.object(MODULE.sys, "argv", [str(SCRIPT), "antigravity"]),
+                patch.object(MODULE.shutil, "which", return_value="/test/zsh"),
+                patch.object(MODULE.subprocess, "check_output", side_effect=official_output),
+                patch.object(MODULE.subprocess, "run") as run,
+                contextlib.redirect_stdout(io.StringIO()),
+            ):
+                MODULE.main()
+            run.assert_called_with(["herdr", "integration", "install", "antigravity-cli"], check=True)
+            self.assertEqual((gemini / "HERDR.md").read_text(), OFFICIAL)
+            self.assertIn("$HOME/.gemini/HERDR.md", rules.read_text())
+            self.assertIn("@[RTK usage rules](RTK.md)", rules.read_text())
+            self.assertNotIn("CODEX_HOME", rules.read_text())
+            self.assertFalse((home / ".codex").exists())
+            self.assertFalse((home / ".claude").exists())
+            backup, = (home / ".local/state/agent-setup").glob("*/antigravity-hooks.json")
+            self.assertEqual(backup.read_text(), hooks.read_text())
 
     def test_rejected_candidate_leaves_config_and_agent_files_untouched(self):
         with tempfile.TemporaryDirectory() as temporary:

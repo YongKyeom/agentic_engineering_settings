@@ -1,20 +1,26 @@
 #!/usr/bin/env bash
-# Herdr TUI, zsh 기본값, 패널 이동 키와 공식 agent 지침을 설치한다.
+# Herdr TUI, 기본 설정과 공식 agent 연동을 설치한다.
 set -euo pipefail
 client="${1:-all}"
-case "$client" in codex|claude|all) ;; *) echo "Usage: $0 [codex|claude|all]" >&2; exit 1 ;; esac
+case "$client" in codex|claude|antigravity|all) ;; *) echo "Usage: $0 [codex|claude|antigravity|all]" >&2; exit 1 ;; esac
 script_dir="$(cd "$(dirname "$0")" && pwd)"
 export PATH="$PATH:$HOME/.local/bin"
 command -v uv >/dev/null 2>&1 || { echo "Install uv first: https://docs.astral.sh/uv/" >&2; exit 1; }
 
-if ! command -v zsh >/dev/null 2>&1; then
+missing=()
+for tool in zsh htop python3; do
+  if ! command -v "$tool" >/dev/null 2>&1; then
+    missing+=("$tool")
+  fi
+done
+if [[ ${#missing[@]} -gt 0 ]]; then
   if command -v brew >/dev/null 2>&1; then
-    brew install zsh
+    brew install "${missing[@]}"
   elif command -v apt-get >/dev/null 2>&1; then
     sudo apt-get update
-    sudo apt-get install -y zsh
+    sudo apt-get install -y "${missing[@]}"
   else
-    echo "Install zsh and rerun this script." >&2
+    echo "Install ${missing[*]} and rerun this script." >&2
     exit 1
   fi
 fi
@@ -30,4 +36,27 @@ if ! command -v herdr >/dev/null 2>&1; then
   fi
 fi
 herdr --version
+if [[ "$client" == antigravity && "$(herdr integration install --help)" != *antigravity-cli* ]]; then
+  echo "Update Herdr to a version with the antigravity-cli integration, then rerun." >&2
+  exit 1
+fi
 uv run "$script_dir/configure-herdr.py" "$client"
+
+installed_plugins="$(herdr plugin list --json | python3 -c '
+import json
+import sys
+
+print(*(plugin["plugin_id"] for plugin in json.load(sys.stdin)["result"]["plugins"]))
+')"
+
+install_plugin() {
+  local id="$1" source="$2" ref="$3"
+  if [[ " $installed_plugins " != *" $id "* ]]; then
+    herdr plugin install --yes --ref "$ref" "$source"
+  fi
+}
+
+install_plugin ray.plugin-manager speardragon/herdr-plugin-manager v0.6.0
+# Shepherdr 3.x is a standalone app. 2.0.0 integrates with Herdr TUI.
+install_plugin herdr-projects eliasstravik/shepherdr v2.0.0
+install_plugin persiyanov.reviewr persiyanov/herdr-reviewr v0.52.2

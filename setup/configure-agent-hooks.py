@@ -1,6 +1,7 @@
 """기존 전역 설정을 백업하고 RTK/Serena hook과 Serena MCP를 병합한다."""
 
 import json
+import os
 import re
 import shlex
 import shutil
@@ -15,7 +16,12 @@ def save(path: Path, content: str, backup: Path) -> None:
     if path.exists():
         if path.read_text() == content:
             return
-        target = backup / path.relative_to(Path.home())
+        source = path.resolve()
+        home = Path.home().resolve()
+        if source.is_relative_to(home):
+            target = backup / source.relative_to(home)
+        else:
+            target = backup / "external" / source.relative_to(source.anchor)
         target.parent.mkdir(parents=True, exist_ok=True)
         shutil.copy2(path, target)
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -31,7 +37,7 @@ def configure_antigravity(rtk: str, serena: str, backup: Path) -> None:
     """저장소의 지침과 스킬을 복사하고 Antigravity 전역 설정을 병합한다."""
     repo = Path(__file__).resolve().parent.parent
     home = Path.home() / ".gemini"
-    config = home / "config"
+    config = Path(os.environ.get("ANTIGRAVITY_CLI_CONFIG_DIR") or home / "config").expanduser().absolute()
     skills = config / "skills"
     hooks_path = config / "hooks.json"
     mcp_path = config / "mcp_config.json"

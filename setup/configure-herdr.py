@@ -61,14 +61,34 @@ def merge_codex_terminal_environment(document: dict) -> None:
                 filters[pattern] = "include"
 
 
+def merge_plugin_keybindings(document: dict) -> None:
+    keys = document.setdefault("keys", tomlkit.table())
+    commands = keys.setdefault("command", tomlkit.aot())
+    for key, action, description in (
+        ("prefix+shift+m", "ray.plugin-manager.open", "Plugin Manager"),
+        ("prefix+shift+s", "herdr-projects.open", "Shepherdr"),
+        ("prefix+shift+f", "persiyanov.reviewr.open", "reviewr diff"),
+    ):
+        if any(command.get("key") == key for command in commands) or any(
+            value == key or (isinstance(value, list) and key in value)
+            for setting, value in keys.items()
+            if setting != "command"
+        ):
+            continue
+        binding = tomlkit.table()
+        binding.update(key=key, type="plugin_action", command=action, description=description)
+        commands.append(binding)
+
+
 def main() -> None:
     client = sys.argv[1] if len(sys.argv) == 2 else "all"
-    if client not in {"codex", "claude", "all"} or len(sys.argv) > 2:
-        raise SystemExit("Usage: configure-herdr.py [codex|claude|all]")
+    if client not in {"codex", "claude", "antigravity", "all"} or len(sys.argv) > 2:
+        raise SystemExit("Usage: configure-herdr.py [codex|claude|antigravity|all]")
     home = Path.home()
     config = Path(os.environ.get("HERDR_CONFIG_PATH", home / ".config/herdr/config.toml")).expanduser()
     source = config.read_text() if config.exists() else ""
     document = tomlkit.parse(source)
+    document["onboarding"] = False
     terminal = document.setdefault("terminal", tomlkit.table())
     terminal["default_shell"] = shutil.which("zsh") or sys.exit("zsh not found")
     terminal["shell_mode"] = "auto"
@@ -76,6 +96,24 @@ def main() -> None:
     keys = document.setdefault("keys", tomlkit.table())
     for direction, letter in (("left", "h"), ("down", "j"), ("up", "k"), ("right", "l")):
         keys[f"focus_pane_{direction}"] = [f"prefix+{letter}", f"prefix+{direction}"]
+    commands = keys.setdefault("command", tomlkit.aot())
+    monitor = next((command for command in commands if command.get("key") == "prefix+m"), None)
+    if monitor is None:
+        monitor = tomlkit.table()
+        commands.append(monitor)
+    monitor.update(key="prefix+m", type="popup", command="htop", description="시스템 리소스 확인")
+    merge_plugin_keybindings(document)
+    ui = document.setdefault("ui", tomlkit.table())
+    ui["tab_bar_position"] = "top"
+    ui["pane_scrollbars"] = False
+    ui["pane_borders"] = "auto"
+    ui["sidebar_collapsed_mode"] = "compact"
+    toast = ui.setdefault("toast", tomlkit.table())
+    toast["delivery"] = "system"
+    toast["delay_seconds"] = 1
+    ui.setdefault("sound", tomlkit.table())["enabled"] = True
+    document.setdefault("advanced", tomlkit.table())["scrollback_limit_bytes"] = 20_000_000
+    document.setdefault("experimental", tomlkit.table())["reveal_hidden_cursor_for_cjk_ime"] = True
     rendered = tomlkit.dumps(document)
     official = subprocess.check_output(["herdr", "--skill"], text=True)
     if "HERDR_ENV" not in official or not official.startswith("---\n"):
@@ -122,13 +160,20 @@ def main() -> None:
         zshrc.write_text(existing_zshrc.rstrip() + "\n\n# agent-setup: Herdr project sessions\n" + source_line + "\n")
     print(f"Project session launcher: {launcher} (open a new zsh to activate)")
 
-    for name, variable, default, instruction, hooks in (
-        ("codex", "CODEX_HOME", home / ".codex", "AGENTS.md", "hooks.json"),
-        ("claude", "CLAUDE_CONFIG_DIR", home / ".claude", "CLAUDE.md", "settings.json"),
+    for name, variable, default, instruction, hooks, hook_script in (
+        ("codex", "CODEX_HOME", home / ".codex", "AGENTS.md", "hooks.json", "herdr-agent-state.sh"),
+        ("claude", "CLAUDE_CONFIG_DIR", home / ".claude", "CLAUDE.md", "settings.json", "hooks/herdr-agent-state.sh"),
+        ("antigravity", None, home / ".gemini", "AGENTS.md", "hooks.json", "hooks/herdr-agent-state.sh"),
     ):
-        if client not in {name, "all"}:
+        if client != name and (client != "all" or name == "antigravity"):
             continue
-        directory = Path(os.environ.get(variable, default)).expanduser()
+        directory = Path(os.environ.get(variable, default)).expanduser() if variable else default
+        hook_directory = directory
+        integration = name
+        if name == "antigravity":
+            hook_directory = Path(os.environ.get("ANTIGRAVITY_CLI_CONFIG_DIR") or directory / "config").expanduser()
+            hook_directory.mkdir(parents=True, exist_ok=True)
+            integration = "antigravity-cli"
         directory.mkdir(parents=True, exist_ok=True)
         destination = directory / "HERDR.md"
         if not destination.exists() or destination.read_text() != official:
@@ -145,6 +190,15 @@ def main() -> None:
         existing = rules.read_text() if rules.exists() else ""
         template = (Path(__file__).resolve().parent.parent / instruction).read_text()
         block = template.split(marker + "\n", 1)[1].split("\n## ", 1)[0]
+        if name == "antigravity":
+            block = block.replace("${CODEX_HOME:-$HOME/.codex}", "$HOME/.gemini")
+            block = re.sub(
+                r"^- Inside either managed terminal, start Codex.*$",
+                "- Start Antigravity CLI with `agy` in the calling pane. Use live terminal context "
+                "from the environment. If the shell tool lacks that context, check how the CLI was launched.",
+                block,
+                flags=re.MULTILINE,
+            )
         section = marker + "\n" + block.rstrip() + "\n\n"
         if re.search(r"^" + re.escape(marker) + r"$", existing, re.MULTILINE):
             updated = re.sub(
@@ -159,7 +213,8 @@ def main() -> None:
         if updated != existing:
             save(rules, f"{name}-{instruction}")
             rules.write_text(updated)
-        save(directory / hooks, f"{name}-{hooks}")
+        save(hook_directory / hooks, f"{name}-{hooks}")
+        save(hook_directory / hook_script, f"{name}-herdr-agent-state.sh")
         if name == "codex":
             save(directory / "config.toml", "codex-config.toml")
             codex_config = directory / "config.toml"
@@ -170,10 +225,7 @@ def main() -> None:
                 updated_config = tomlkit.dumps(codex_document)
                 if updated_config != original:
                     codex_config.write_text(updated_config)
-            save(directory / "herdr-agent-state.sh", "codex-herdr-agent-state.sh")
-        else:
-            save(directory / "hooks/herdr-agent-state.sh", "claude-herdr-agent-state.sh")
-        subprocess.run(["herdr", "integration", "install", name], check=True)
+        subprocess.run(["herdr", "integration", "install", integration], check=True)
         print(f"Official skill: {destination}")
     if backup.exists():
         print(f"Backup: {backup}")

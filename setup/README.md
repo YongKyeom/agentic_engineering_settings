@@ -12,14 +12,14 @@
 | `claude-code.sh` | Claude Code 전역 설정, custom skills, Codex plugin, 기본 settings, alias를 설치한다. |
 | `claude-code.md` | Claude Code 셋업 세부 가이드. Dashboard plugin처럼 수동 확인이 필요한 내용도 포함한다. |
 | `codex.sh` | Codex 전역 지침, custom skills, RTK, Serena, Herdr와 커스텀 상태줄을 설치한다. |
-| `antigravity.sh` | macOS에 Antigravity CLI와 RTK, Serena, 저장소의 전역 지침과 스킬을 설치한다. |
+| `antigravity.sh` | macOS에 Antigravity CLI, RTK, Serena, Herdr, 전역 지침과 스킬을 설치한다. |
 | `antigravity-rtk.md` | Antigravity 전역 지침에서 불러오는 RTK 문서의 원본. |
 | `configure-statusline.py` | Codex 전역 설정에 상태줄 제공자를 설치하고 기본으로 선택한다. |
 | `statusline.py` | 모델별 이모지와 컨텍스트 칸 게이지를 표시하는 stdio MCP 제공자. |
 | `rtk.sh` | 최신 RTK와 Codex/Claude 전역 native hook을 설치한다. |
 | `serena.sh` | Serena를 전역 설치하고 MCP와 RTK 공존 hook을 병합한다. |
 | `configure-agent-hooks.py` | 기존 설정을 백업하고 관리 대상 hook과 MCP만 갱신한다. |
-| `herdr.sh` | Herdr TUI와 zsh를 설치하고 터미널 기본값, 패널 이동 키, Codex/Claude 연동을 설정한다. |
+| `herdr.sh` | Herdr TUI와 플러그인을 설치하고 기본 설정과 CLI 연동을 적용한다. |
 | `configure-herdr.py` | 기존 TOML을 보존하면서 Herdr 설정을 병합하고 공식 Markdown과 전역 조건부 지침을 갱신한다. |
 | `herdr.zsh` | `herdr`의 프로젝트별 세션을 선택하고 zsh의 `codex`를 기본적으로 `--no-daemon`으로 실행한다. |
 
@@ -42,7 +42,7 @@
 
 ## Antigravity CLI
 
-새 macOS에서 [Homebrew](https://brew.sh/)를 설치한 뒤, clone한 저장소의 루트에서 실행한다. 이 단계에서 `agy`, RTK, uv, Serena가 설치된다. Codex, Claude Code, `dev-env.sh` 없이 실행할 수 있다.
+새 macOS에서 Homebrew를 설치한 뒤, clone한 저장소의 루트에서 실행한다. 이 단계에서 `agy`, RTK, uv, Serena, Herdr, htop을 설치한다. Serena 설치에는 Python 3.13을 사용한다. Codex, Claude Code, `dev-env.sh` 없이 실행할 수 있다. [Homebrew](https://brew.sh/).
 
 ```sh
 ./setup/antigravity.sh
@@ -53,7 +53,7 @@
 - `~/.gemini/config/hooks.json`에 `rtk hook antigravity`를 등록하고, `mcp_config.json`에 Antigravity 컨텍스트로 Serena를 등록한다. Codex·Claude용 Serena hook은 해당 클라이언트에서만 사용한다.
 - 재실행하면 저장소의 지침, 스킬 파일, 관리 대상 훅과 MCP를 갱신한다. 다른 훅·MCP·스킬은 보존하며, 변경 전 지침과 JSON은 `~/.local/state/agent-setup/`에 백업한다.
 
-설치 후 `agy`를 실행해 로그인한다. `/skills`, `/hooks`, `/mcp`에서 각각 스킬, RTK 훅, Serena 연결을 확인한다. Serena에 프로젝트가 활성화되어 있지 않으면 첫 대화에서 현재 프로젝트를 활성화하도록 요청한다. [Antigravity CLI 시작 가이드](https://antigravity.google/docs/cli/getting-started), [Serena 연동 문서](https://oraios.github.io/serena/02-usage/030_clients.html#antigravity).
+설치 후 새 zsh에서 `herdr`를 열고 패널에서 `agy`를 실행해 로그인한다. `/skills`, `/hooks`, `/mcp`에서 스킬, RTK·Herdr 훅, Serena 연결을 확인한다. Serena에 프로젝트가 활성화되어 있지 않으면 첫 대화에서 현재 프로젝트를 활성화하도록 요청한다. [Antigravity CLI 시작 가이드](https://antigravity.google/docs/cli/getting-started), [Serena 연동 문서](https://oraios.github.io/serena/02-usage/030_clients.html#antigravity).
 
 ## Codex 커스텀 상태줄
 
@@ -102,21 +102,38 @@ enabled = true
 
 ## Herdr 터미널과 agent 연동
 
-`codex.sh`와 `claude-code.sh`는 Herdr 설정도 함께 적용한다. Herdr만 설치하거나 기존 환경에 설정을 병합하려면:
+`codex.sh`, `claude-code.sh`, `antigravity.sh`는 Herdr 설정도 함께 적용한다. 기존 CLI에 Herdr 설정을 적용할 때는 다음 명령을 사용한다.
 
 ```sh
 ./setup/herdr.sh           # Codex와 Claude 모두 설정
 ./setup/herdr.sh codex     # Codex만 연동
 ./setup/herdr.sh claude    # Claude만 연동
+./setup/herdr.sh antigravity # Antigravity CLI만 연동
 ```
 
-macOS·Linux를 대상으로 하며 `uv`가 필요하다. zsh와 Herdr가 없으면 설치한다. Herdr는 Homebrew가 있으면 `brew install herdr`, 없으면 [공식 설치 스크립트](https://herdr.dev/tui/docs/install/)를 사용한다. 기존 바이너리는 유지한다. 설정 병합용 `tomlkit`은 `uv run`의 격리 환경에 설치하며, 일반 Python 프로젝트의 의존성은 바꾸지 않는다.
+macOS·Linux를 대상으로 하며 `uv`가 필요하다. zsh, htop, Python 3, Herdr가 없으면 설치한다. Herdr는 Homebrew가 있으면 `brew install herdr`, 없으면 공식 설치 스크립트로 설치한다. 플러그인까지 설치하려면 Herdr 0.9.3 이상이 필요하다. 설정 병합용 `tomlkit`은 `uv run`의 격리 환경에서 사용한다. [Herdr 설치 문서](https://herdr.dev/tui/docs/install/).
 
-### 셸, 시작 위치, 이동 키
+### 플러그인
 
-`~/.config/herdr/config.toml`에 아래 값을 병합한다. `default_shell`에는 탐지한 zsh의 절대 경로를 저장한다. `HERDR_CONFIG_PATH`를 지정했다면 해당 파일을 사용한다. 테마, 알림, 다른 키와 TOML 주석은 보존한다.
+셋업은 현재 사용자에게 다음 플러그인을 설치한다. 이미 등록된 플러그인은 기존 버전과 활성화 상태를 유지한다.
+
+| 플러그인 | 설치 버전 | 단축키 | Herdr 패널에서 여는 명령 |
+| --- | --- | --- | --- |
+| [Plugin Manager](https://github.com/speardragon/herdr-plugin-manager/tree/v0.6.0) | `v0.6.0` | `prefix+shift+m` | `herdr plugin action invoke open --plugin ray.plugin-manager` |
+| [Shepherdr](https://github.com/eliasstravik/shepherdr/tree/v2.0.0) | `v2.0.0` | `prefix+shift+s` | `herdr plugin action invoke open --plugin herdr-projects` |
+| [reviewr](https://github.com/persiyanov/herdr-reviewr/tree/v0.52.2) | `v0.52.2` | `prefix+shift+f` | `herdr plugin action invoke open --plugin persiyanov.reviewr` |
+
+Prefix를 누르고 뗀 뒤 Shift와 각 글자를 누른다. 기본 Prefix는 `Ctrl+b`다. 같은 키가 이미 사용자 설정에 있으면 기존 설정을 유지한다.
+
+`herdr plugin list`로 설치 상태를 확인할 수 있다. Shepherdr 2.0은 새 Herdr 서버에서 로컬 웹 보드를 시작한다. 기존 세션에서도 `open` 액션으로 보드를 열 수 있다. 원격 접근은 Shepherdr에서 별도로 설정한다. reviewr의 `s`는 같은 워크스페이스에서 Herdr가 인식한 에이전트의 입력창에 댓글을 붙여넣는다. 입력창에서 내용을 검토한 뒤 제출한다. [Herdr 플러그인 문서](https://herdr.dev/tui/docs/plugins/), [reviewr 사용법](https://github.com/persiyanov/herdr-reviewr/tree/v0.52.2#quick-start).
+
+### 기본 설정
+
+`~/.config/herdr/config.toml`에 아래 값을 병합한다. `default_shell`에는 탐지한 zsh의 절대 경로를 저장한다. `HERDR_CONFIG_PATH`를 지정했다면 해당 파일을 사용한다. 기존 `prefix+m` 사용자 명령을 htop 팝업으로 갱신하며, 이 설정에서 다루지 않는 키와 TOML 주석은 보존한다.
 
 ```toml
+onboarding = false
+
 [terminal]
 default_shell = "/bin/zsh" # 예시: 설치 환경에서 탐지한 경로
 shell_mode = "auto"
@@ -127,6 +144,31 @@ focus_pane_left = ["prefix+h", "prefix+left"]
 focus_pane_down = ["prefix+j", "prefix+down"]
 focus_pane_up = ["prefix+k", "prefix+up"]
 focus_pane_right = ["prefix+l", "prefix+right"]
+
+[[keys.command]]
+key = "prefix+m"
+type = "popup"
+command = "htop"
+description = "시스템 리소스 확인"
+
+[ui]
+tab_bar_position = "top"
+pane_scrollbars = false
+pane_borders = "auto"
+sidebar_collapsed_mode = "compact"
+
+[ui.toast]
+delivery = "system"
+delay_seconds = 1
+
+[ui.sound]
+enabled = true
+
+[advanced]
+scrollback_limit_bytes = 20_000_000
+
+[experimental]
+reveal_hidden_cursor_for_cjk_ime = true
 ```
 
 설치 스크립트는 `~/.config/agent-setup/herdr.zsh`를 설치하고 `~/.zshrc`에 불러오는 줄을 추가한다. `ZDOTDIR`이 설정되어 있으면 그 아래의 `.zshrc`를 사용한다. 새 zsh에서 프로젝트 경로로 이동한 뒤 `herdr`만 입력하면 프로젝트별 고정 세션에 연결한다. Git 저장소에서는 최상위 경로, 그 밖에서는 현재 경로의 SHA-256 앞 16자리를 사용해 `project-<hash>` 세션을 선택한다. 경로의 공백을 지원하며 같은 저장소의 하위 폴더는 세션을 공유한다.
@@ -145,10 +187,13 @@ focus_pane_right = ["prefix+l", "prefix+right"]
 | --- | --- | --- |
 | Codex | `~/.codex/HERDR.md`, `HERDR-CORE.md` | `~/.codex/AGENTS.md` |
 | Claude | `~/.claude/HERDR.md`, `HERDR-CORE.md` | `~/.claude/CLAUDE.md` |
+| Antigravity | `~/.gemini/HERDR.md`, `HERDR-CORE.md` | `~/.gemini/AGENTS.md` |
 
 `CODEX_HOME`과 `CLAUDE_CONFIG_DIR`을 지정하면 해당 경로를 사용한다. TUI는 `HERDR_ENV=1`과 `herdr`, Herdr 앱의 터미널은 `HC_TERMINAL_ID`와 `hc`를 사용한다. 앱의 창·배치는 `~/.config/herdr-app/AGENTS.md`를 따른다. 전역 지침은 요청된 작업에 맞는 공식 파일만 읽도록 한다. Herdr 밖에서는 일반 셸 작업을 계속하며 다른 세션의 패널·agent를 조회하거나 제어하지 않는다. 공식 파일을 모든 작업에 자동으로 가져오는 `@` import는 사용하지 않는다.
 
 Codex·Claude 상태 연동은 `herdr integration install codex` / `claude`로 설치한다. 기존 RTK·Serena hook을 유지하면서 Herdr가 관리하는 항목을 병합한다. 변경 전 설정과 전역 지침은 `~/.local/state/agent-setup/herdr-<timestamp>-<pid>/`에 백업한다. 설정 파일은 `herdr config check`를 통과한 뒤 적용한다.
+
+Antigravity는 `herdr integration install antigravity-cli`로 공식 훅을 설치한다. 훅은 기본적으로 `~/.gemini/config/hooks.json`에 추가된다. `ANTIGRAVITY_CLI_CONFIG_DIR`을 지정하면 RTK·Serena·스킬 설정과 Herdr 훅 모두 해당 경로를 사용한다. Herdr 패널에서 `agy`로 첫 프롬프트를 보내면 Herdr가 대화 ID를 받아 서버 재시작 시 같은 대화를 복원할 수 있다. 작업·대기 상태는 Herdr가 패널 출력에서 감지한다. [Herdr Antigravity CLI 연동 문서](https://herdr.dev/tui/docs/integrations/#antigravity-cli).
 
 ### Codex가 관리 터미널을 인식하지 못할 때
 

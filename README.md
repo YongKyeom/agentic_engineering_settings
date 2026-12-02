@@ -72,6 +72,8 @@ Antigravity만 사용한다면 clone 후 `./setup/antigravity.sh`부터 실행�
 
 `setup/codex.sh`와 `setup/claude-code.sh`는 최신 RTK와 Serena도 전역 설치한다. MCP와 hook만 구성하려면 `./setup/rtk.sh` 다음 `./setup/serena.sh`를 실행한다. 기존 설정 백업, hook 공존 방식, 수동 설치는 [setup 가이드](setup/README.md#rtk와-serena-전역-설치)를 참고한다.
 
+Codex, Claude Code, Antigravity 셋업은 라이브러리 공식 문서 조회용 Context7 MCP를 각 클라이언트의 전역 설정에 등록한다. [Context7 단독 설치](setup/README.md#context7-mcp).
+
 Codex 셋업은 모델별 이모지와 컨텍스트 칸 게이지가 있는 Workspace statusline도 전역 설치하고 선택한다. 재시작하면 모든 프로젝트에서 사용한다. 상태줄만 설치·갱신하려면 `rtk proxy uv run setup/configure-statusline.py`를 실행한다. 표시 항목과 복구 방법은 [상태줄 가이드](setup/README.md#codex-커스텀-상태줄)를 참고한다.
 
 Codex, Claude Code, Antigravity 셋업은 Herdr TUI와 각 CLI의 공식 연동도 설치한다. 기존 Antigravity에 Herdr를 추가하려면 `./setup/herdr.sh antigravity`를 실행한다. 새 zsh에서 `herdr`를 입력하면 프로젝트별 세션에 연결하고, 첫 터미널은 실행한 경로에서 시작한다. `prefix+h/j/k/l` 또는 `prefix+방향키`로 패널을 이동하고, `prefix+m`으로 `htop` 팝업을 연다. [Herdr 가이드](setup/README.md#herdr-터미널과-agent-연동).

@@ -28,6 +28,7 @@ uv tool install --python 3.13 serena-agent
 export PATH="$(uv tool dir --bin):$PATH"
 umask 077
 uv run --no-project python "$script_dir/configure-agent-hooks.py" antigravity
+uv run --no-project "$script_dir/configure-context7.py" antigravity
 "$script_dir/herdr.sh" antigravity
 
 echo "Antigravity 셋업 완료. 새 zsh에서 herdr를 열고, 패널에서 agy로 로그인하세요."

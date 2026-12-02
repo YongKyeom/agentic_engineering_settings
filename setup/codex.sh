@@ -30,6 +30,7 @@ echo ""
 # RTK 지침은 AGENTS.md 복사 후 연결한다.
 bash "$REPO_ROOT/setup/rtk.sh" codex
 bash "$REPO_ROOT/setup/serena.sh" codex
+uv run --no-project "$REPO_ROOT/setup/configure-context7.py" codex
 bash "$REPO_ROOT/setup/herdr.sh" codex
 uv run "$REPO_ROOT/setup/configure-statusline.py"
 

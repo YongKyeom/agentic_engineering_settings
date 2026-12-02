@@ -19,6 +19,7 @@
 | `rtk.sh` | 최신 RTK와 Codex/Claude 전역 native hook을 설치한다. |
 | `serena.sh` | Serena를 전역 설치하고 MCP와 RTK 공존 hook을 병합한다. |
 | `configure-agent-hooks.py` | 기존 설정을 백업하고 관리 대상 hook과 MCP만 갱신한다. |
+| `configure-context7.py` | 선택한 클라이언트에 Context7 원격 MCP를 전역 등록한다. |
 | `herdr.sh` | Herdr TUI와 플러그인을 설치하고 기본 설정과 CLI 연동을 적용한다. |
 | `configure-herdr.py` | 기존 TOML을 보존하면서 Herdr 설정을 병합하고 공식 Markdown과 전역 조건부 지침을 갱신한다. |
 | `herdr.zsh` | `herdr`의 프로젝트별 세션을 선택하고 zsh의 `codex`를 기본적으로 `--no-daemon`으로 실행한다. |
@@ -54,6 +55,19 @@
 - 재실행하면 저장소의 지침, 스킬 파일, 관리 대상 훅과 MCP를 갱신한다. 다른 훅·MCP·스킬은 보존하며, 변경 전 지침과 JSON은 `~/.local/state/agent-setup/`에 백업한다.
 
 설치 후 새 zsh에서 `herdr`를 열고 패널에서 `agy`를 실행해 로그인한다. `/skills`, `/hooks`, `/mcp`에서 스킬, RTK·Herdr 훅, Serena 연결을 확인한다. Serena에 프로젝트가 활성화되어 있지 않으면 첫 대화에서 현재 프로젝트를 활성화하도록 요청한다. [Antigravity CLI 시작 가이드](https://antigravity.google/docs/cli/getting-started), [Serena 연동 문서](https://oraios.github.io/serena/02-usage/030_clients.html#antigravity).
+
+## Context7 MCP
+
+`codex.sh`, `claude-code.sh`, `antigravity.sh`를 실행하면 해당 클라이언트에 Context7이 전역 등록된다. 이미 설치한 클라이언트에 Context7만 추가하려면 저장소 루트에서 실행한다.
+
+```sh
+rtk proxy uv run --no-project setup/configure-context7.py codex
+# codex 대신 claude, antigravity 또는 all을 지정할 수 있다.
+```
+
+전역 등록 위치는 Codex의 `~/.codex/config.toml`, Claude Code의 `~/.claude.json`, Antigravity의 `~/.gemini/config/mcp_config.json`이다. Codex와 Claude Code는 각각 `CODEX_HOME`, `CLAUDE_CONFIG_DIR`을 따르며, `context7` 항목이 이미 있으면 그대로 사용한다. 변경 전 파일은 `~/.local/state/agent-setup/`에 백업한다.
+
+이 구성은 원격 HTTP 서버를 사용한다. 익명 호출에는 사용량 제한이 있다. 새 세션의 `/mcp`에서 연결을 확인하고, 예를 들어 “Context7로 FastAPI 경로 파라미터 공식 문서를 찾아줘”라고 요청한다. [Context7 문서](https://context7.com/docs/overview).
 
 ## Codex 커스텀 상태줄
 

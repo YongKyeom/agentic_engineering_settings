@@ -5,6 +5,14 @@ client="${1:-all}"
 case "$client" in codex|claude|antigravity|all) ;; *) echo "Usage: $0 [codex|claude|antigravity|all]" >&2; exit 1 ;; esac
 script_dir="$(cd "$(dirname "$0")" && pwd)"
 export PATH="$PATH:$HOME/.local/bin"
+if ! command -v node >/dev/null 2>&1 || ! node -e '
+const [major, minor] = process.versions.node.split(".").map(Number);
+process.exit(major > 22 || (major === 22 && minor >= 12) ? 0 : 1);
+'; then
+  echo "Herdr Mermaid Preview requires Node.js 22.12 or newer." >&2
+  exit 1
+fi
+command -v npm >/dev/null 2>&1 || { echo "Herdr Mermaid Preview requires npm." >&2; exit 1; }
 command -v uv >/dev/null 2>&1 || { echo "Install uv first: https://docs.astral.sh/uv/" >&2; exit 1; }
 
 missing=()
@@ -60,3 +68,4 @@ install_plugin ray.plugin-manager speardragon/herdr-plugin-manager v0.6.0
 # Shepherdr 3.x is a standalone app. 2.0.0 integrates with Herdr TUI.
 install_plugin herdr-projects eliasstravik/shepherdr v2.0.0
 install_plugin persiyanov.reviewr persiyanov/herdr-reviewr v0.52.2
+install_plugin dev.volpestyle.mermaid-preview Volpestyle/herdr-plugin-mermaid-preview b5c88991c5cc76d3887a3ae028dcedc438cce88f

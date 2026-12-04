@@ -68,6 +68,7 @@ def merge_plugin_keybindings(document: dict) -> None:
         ("prefix+shift+m", "ray.plugin-manager.open", "Plugin Manager"),
         ("prefix+shift+s", "herdr-projects.open", "Shepherdr"),
         ("prefix+shift+f", "persiyanov.reviewr.open", "reviewr diff"),
+        ("prefix+v", "dev.volpestyle.mermaid-preview.open", "Mermaid preview"),
     ):
         if any(command.get("key") == key for command in commands) or any(
             value == key or (isinstance(value, list) and key in value)
@@ -113,7 +114,9 @@ def main() -> None:
     toast["delay_seconds"] = 1
     ui.setdefault("sound", tomlkit.table())["enabled"] = True
     document.setdefault("advanced", tomlkit.table())["scrollback_limit_bytes"] = 20_000_000
-    document.setdefault("experimental", tomlkit.table())["reveal_hidden_cursor_for_cjk_ime"] = True
+    experimental = document.setdefault("experimental", tomlkit.table())
+    experimental["reveal_hidden_cursor_for_cjk_ime"] = True
+    experimental["kitty_graphics"] = True
     rendered = tomlkit.dumps(document)
     official = subprocess.check_output(["herdr", "--skill"], text=True)
     if "HERDR_ENV" not in official or not official.startswith("---\n"):

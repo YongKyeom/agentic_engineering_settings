@@ -136,8 +136,11 @@ macOS·Linux를 대상으로 하며 `uv`가 필요하다. zsh, htop, Python 3, H
 | [Plugin Manager](https://github.com/speardragon/herdr-plugin-manager/tree/v0.6.0) | `v0.6.0` | `prefix+shift+m` | `herdr plugin action invoke open --plugin ray.plugin-manager` |
 | [Shepherdr](https://github.com/eliasstravik/shepherdr/tree/v2.0.0) | `v2.0.0` | `prefix+shift+s` | `herdr plugin action invoke open --plugin herdr-projects` |
 | [reviewr](https://github.com/persiyanov/herdr-reviewr/tree/v0.52.2) | `v0.52.2` | `prefix+shift+f` | `herdr plugin action invoke open --plugin persiyanov.reviewr` |
+| [Herdr Mermaid Preview](https://github.com/Volpestyle/herdr-plugin-mermaid-preview/tree/b5c88991c5cc76d3887a3ae028dcedc438cce88f) | `b5c8899` | `prefix+v` | `herdr plugin action invoke dev.volpestyle.mermaid-preview.open` |
 
 Prefix를 누르고 뗀 뒤 Shift와 각 글자를 누른다. 기본 Prefix는 `Ctrl+b`다. 같은 키가 이미 사용자 설정에 있으면 기존 설정을 유지한다.
+
+Mermaid Preview는 Codex 또는 Claude Code 세션의 Mermaid 코드 블록을 Herdr 탭에 표시한다. Node.js 22.12 이상이 필요하며, 에이전트별 Herdr 세션 연동은 `./setup/herdr.sh codex` 또는 `./setup/herdr.sh claude`에서 설치한다. TUI에서 보려면 Kitty 그래픽을 지원하는 터미널(예: Ghostty)이 필요하다. 설정 스크립트는 `[experimental] kitty_graphics = true`를 켠다. 처음 활성화한 뒤에는 Herdr 클라이언트를 한 번 분리했다가 다시 연결해야 그래픽 지원을 협상한다. 단축키 대신 `herdr plugin action invoke dev.volpestyle.mermaid-preview.open`으로 직접 열 수도 있다.
 
 `herdr plugin list`로 설치 상태를 확인할 수 있다. Shepherdr 2.0은 새 Herdr 서버에서 로컬 웹 보드를 시작한다. 기존 세션에서도 `open` 액션으로 보드를 열 수 있다. 원격 접근은 Shepherdr에서 별도로 설정한다. reviewr의 `s`는 같은 워크스페이스에서 Herdr가 인식한 에이전트의 입력창에 댓글을 붙여넣는다. 입력창에서 내용을 검토한 뒤 제출한다. [Herdr 플러그인 문서](https://herdr.dev/tui/docs/plugins/), [reviewr 사용법](https://github.com/persiyanov/herdr-reviewr/tree/v0.52.2#quick-start).
 
@@ -183,6 +186,7 @@ scrollback_limit_bytes = 20_000_000
 
 [experimental]
 reveal_hidden_cursor_for_cjk_ime = true
+kitty_graphics = true
 ```
 
 설치 스크립트는 `~/.config/agent-setup/herdr.zsh`를 설치하고 `~/.zshrc`에 불러오는 줄을 추가한다. `ZDOTDIR`이 설정되어 있으면 그 아래의 `.zshrc`를 사용한다. 새 zsh에서 프로젝트 경로로 이동한 뒤 `herdr`만 입력하면 프로젝트별 고정 세션에 연결한다. Git 저장소에서는 최상위 경로, 그 밖에서는 현재 경로의 SHA-256 앞 16자리를 사용해 `project-<hash>` 세션을 선택한다. 경로의 공백을 지원하며 같은 저장소의 하위 폴더는 세션을 공유한다.

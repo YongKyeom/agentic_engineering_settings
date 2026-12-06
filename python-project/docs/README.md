@@ -12,8 +12,8 @@
 docs/
 ├── coding-convention.md     # Python 코드 스타일, docstring, typing, logging, validation 규칙
 ├── git-convention.md        # 커밋 메시지 형식과 Git 작업 규칙
-├── architecture.md          # 모듈 경계, SRP, 의존성 방향, 프로젝트 구조 규칙
-├── agentic-engineering.md   # Codex, Claude, sub-agent 협업 규칙
+├── architecture.md          # 전체 시스템/API 아키텍처 (상세 문서는 필요시 분리)
+├── agentic-engineering.md   # 개발·설계 원칙, Codex/Claude/sub-agent 협업 규칙
 ├── plan/                    # 로컬 계획, PRD, task breakdown, 실행 메모
 ├── handoff/                 # 로컬 세션 인수인계 메모
 └── decisions/               # 공유해야 하는 기술 결정과 ADR
@@ -27,11 +27,11 @@ formatter, linter, docstring, comment, type hint, logging, validation 범위를 
 `git-convention.md`는 commit message와 Git 작업 기준입니다.
 회사나 팀에서 커밋 메시지 품질을 일정하게 유지하려면 이 문서를 기준으로 삼습니다.
 
-`architecture.md`는 구조 변경이 필요한 작업에서 봅니다.
-module boundary, dependency direction, configuration, long-lived architecture decision 기준을 정리합니다.
+`architecture.md`는 전체 시스템/API의 경계, 외부 연동, 주요 컴포넌트, 실제 실행·데이터 흐름을 정리합니다.
+복잡한 서브시스템이 있을 때만 `architecture/`에 상세 문서를 작성하고 상위 문서에서 연결합니다. 프로젝트별 기존 경로가 있으면 이를 따릅니다.
 
-`agentic-engineering.md`는 Codex, Claude, human reviewer가 협업하는 방식입니다.
-sub-agent를 언제 쓰고, review feedback을 어떻게 분류하고, handoff를 언제 남길지 정의합니다.
+`agentic-engineering.md`는 개발·설계 원칙과 Codex, Claude, human reviewer의 협업 방식을 정의합니다.
+SRP, 모듈 경계, 의존성 방향, configuration 및 구조 변경 기준과 sub-agent, review, handoff 규칙을 함께 관리합니다.
 
 `plan/`은 각 개발자가 로컬에서 작업 계획을 세우는 공간입니다.
 폴더 자체는 Git에 남기지만, 개별 plan 파일은 기본적으로 commit하지 않습니다.

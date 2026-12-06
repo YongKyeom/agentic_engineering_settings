@@ -43,6 +43,14 @@ flowchart LR
 - `look: classic` and `look: handDrawn` are version-sensitive appearance choices, not substitutes for layout. Verify support for the selected diagram type.
 - Shorten labels, reduce irrelevant detail, or split a view before shrinking text below the document's readable size. Check the actual destination width and fonts.
 
+## Semantic styling and visual quality
+
+- Start with the question and one level of abstraction. Use labeled `subgraph` boundaries for real containment or trust boundaries, not to imply physical deployment or runtime ordering without evidence.
+- Give primary components and flows visual priority. Keep auxiliary tools, stores, and external dependencies distinct through position, shape, and restrained styling; maintain consistent names across views.
+- Use directed, labeled edges when the distinction between calls, data flow, events, dependency, or control transfer matters. Define non-obvious line conventions in a short legend. Mark implemented, planned, or proposed elements only when needed and do not rely on color alone.
+- Prefer the project's established theme and ensure text, borders, and arrows remain readable in the target light/dark mode. Do not require icons, fixed colors, a particular layout engine, or visual effects.
+- Reduce crossings and excessive nesting by regrouping nodes, shortening labels, or separating different questions into separate views within the same document. Inspect the result at the intended width; syntax success is not layout approval.
+
 ## Local export
 
 Use an existing Mermaid CLI and check its available flags. With RTK available:
@@ -55,7 +63,7 @@ rtk proxy mmdc -i diagram.mmd -o diagram.png -b transparent
 rtk proxy mmdc -i diagram.mmd -o diagram.pdf
 ```
 
-Use equivalent commands without the RTK prefix if RTK is unavailable. Keep exports in the requested output location or a temporary inspection directory; keep editable source in the requested artifact. Avoid adding a global dependency solely for a one-off preview when an existing renderer is available.
+Use equivalent commands without the RTK prefix if RTK is unavailable. Keep requested exports in the output location; keep verification-only exports in a temporary inspection directory and clean them up. Keep editable source inline in Markdown for documentation unless a standalone file is requested or required. Avoid adding a global dependency solely for a one-off preview when an existing renderer is available.
 
 CLI `-w` and `-H` set the browser viewport; they do not promise an exact final diagram size or fix unreadable content. Use the documented scale or PDF fitting flags when appropriate and inspect the exported dimensions. SVGs may depend on fonts or HTML labels that behave differently in downstream PDF, document, or image converters. Verify the asset in its final document when that is the deliverable.
 

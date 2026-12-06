@@ -40,6 +40,7 @@ Codex, Claude Code, Antigravity CLI 개발환경을 새 머신에서 재현하�
         ├── plan/
         ├── handoff/
         ├── decisions/
+        ├── architecture.md     # 실제 시스템 아키텍처 (프로젝트별 작성)
         └── agentic-engineering.md
 ```
 
@@ -130,7 +131,8 @@ Codex, Claude Code, Antigravity 셋업은 Herdr TUI와 각 CLI의 공식 연동�
 | `structured-prompt-template` | provider-neutral XML 스타일 Jinja2 system prompt 설계·검증 |
 | `presentation-slidev` | Slidev로 발표자료 작성 및 반복 수정 (학위논문/사이드 프로젝트) |
 | `dark-theme-pdf` | 다크+마젠타 하우스 테마 발표자료를 PDF로 생성 (presentation-slidev에 빌드 위임) |
-| `mermaid-diagrams` | Mermaid 다이어그램 |
+| `architecture-docs` | Markdown 아키텍처 작성·현행화·정합성 검토, ASCII/Mermaid 선택, 필요시 상세 문서 분리 |
+| `mermaid-diagrams` | Mermaid 다이어그램 작성·편집 및 Markdown 일괄 렌더링 검증 |
 | `excalidraw` | 러프 스케치 다이어그램 |
 | `code-review` | diff 기준 코드 리뷰 (버그, 타입, 스타일, 보안). Claude Code 내장(`/code-review`), Codex는 custom skill |
 | `deep-research` | 멀티 소스 fan-out 리서치 → 사실 검증 → 인용 포함 리포트. Claude Code 내장(`/deep-research`), Codex는 custom skill |

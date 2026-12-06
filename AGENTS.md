@@ -100,6 +100,7 @@ Always follow `karpathy-guidelines` when writing or modifying any code.
 - Apply `karpathy-guidelines` to code and `structured-prompt-template` to tagged/Jinja2 system prompts. Use `writing-clearly-and-concisely` for document structure and wording, and `humanizer` for the necessary voice and style pass while preserving the same facts and uncertainty.
 - Use `code-review` for a local diff or hotfix and `packet-review` for a frozen functional acceptance bundle. Reuse valid evidence rather than repeating the same broad review; the lead owns disposition and final acceptance.
 - Use `decision-record` for durable technical decisions, `handoff` for requested transfers and existing continuity notes, and `lesson-learned` for an evidence-based retrospective. Keep detailed long-running status in the Plan. New default filenames end in `-handoff.md` and `-plan.md` respectively; preserve explicit user filenames and existing names when updating.
+- Use `architecture-docs` to create, update, or audit system architecture documentation. Choose ASCII, Mermaid, tables, or prose according to readability and purpose; apply `mermaid-diagrams` when Mermaid is selected. Keep detail documents only when justified.
 - Apply `mermaid-diagrams` or `excalidraw` according to the chosen diagram format. Use `presentation-slidev` for Slidev deliverables and `dark-theme-pdf` for the specified theme; verify the resulting artifact in its destination.
 - Use `agent-md-refactor` when reorganizing instructions and `skill-judge` when evaluating skill changes. Use `git-commit-helper` for commit-message preparation and review within the user's authorization. Invoking a skill does not authorize additional global changes, commits, publishing, or external messages.
 
@@ -119,6 +120,7 @@ Always follow `karpathy-guidelines` when writing or modifying any code.
 - `presentation-slidev`: Use when authoring or iteratively refining presentations (thesis defense, side project decks, technical talks) delivered as PDF via Slidev.
 - `code-review`: Use after making changes to review the diff for bugs, type safety, style, security, and maintainability.
 - `deep-research`: Use when researching a topic that requires multiple sources, fact verification, and a structured report with citations.
+- `architecture-docs`: Use for evidence-based system and subsystem architecture documentation, incremental updates, read-only drift audits, and ASCII explanations of software structure.
 
 ### Diagram Skills
 

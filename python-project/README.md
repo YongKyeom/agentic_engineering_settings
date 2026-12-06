@@ -87,7 +87,8 @@ uv run pytest tests/test_example.py
 
 - [Coding Convention](docs/coding-convention.md)
 - [Git Convention](docs/git-convention.md)
-- [Architecture](docs/architecture.md)
+- [Architecture](docs/architecture.md) — 전체 시스템의 구조·동작 및 상세 설계 링크
+- [Agentic Engineering](docs/agentic-engineering.md) — 개발·설계 및 에이전트 협업 원칙
 - [Plans](docs/plan/README.md)
 - [Decisions](docs/decisions/README.md)
 

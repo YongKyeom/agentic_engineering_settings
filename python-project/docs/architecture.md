@@ -1,53 +1,26 @@
-# Architecture Guidelines
+# Architecture
 
-Use this guide when changing module boundaries, dependencies, data flow, or project layout.
+이 문서는 프로젝트의 실제 시스템 아키텍처를 기록하는 템플릿입니다. 현재 프로젝트에 대한 구현 사실은 아직 작성되지 않았습니다. 초기화할 때 실제 코드·설정·계약과 요구사항에 맞게 채웁니다. 미구현 설계나 확인하지 못한 내용은 실제 동작과 구분합니다.
 
-## Single Responsibility
+## Overview
 
-- Keep each function and class focused on one responsibility.
-- Split derived responsibilities into helper functions or separate modules.
-- Define boundaries by input, output, and ownership.
-- If SRP increases complexity, pause and ask the user before over-splitting.
+시스템의 목적, 범위 및 주요 진입점을 설명합니다.
 
-## Suggested Backend Agent Layout
+## System Context and Interfaces
 
-For an agent-enabled backend, use the `Project Map` in the root `AGENTS.md` as the starting point. Adapt the layout to the project instead of forcing it, and replace it for non-agent backends.
+시스템 경계, 주요 API/CLI 또는 이벤트 진입점, 외부 연동과 계약을 설명합니다.
 
-```text
-src/<package>/
-├── core/        # Pure domain rules, models, and contracts
-├── app/         # Application use cases and composition root
-│   ├── http/    # HTTP/SSE API, authentication boundary, and response mapping
-│   └── storage/ # Repository, transaction, database, and external-service adapters
-├── agents/      # LLM-facing layer: roles, Tools, policies, providers, and evaluation
-├── cli/         # Development and operations command entry points
-└── main.py      # Application startup entry point
-tests/           # Tests organized to mirror the relevant source area
-```
+## Components
 
-Keep the detailed `agents/` subpackage map in the root `AGENTS.md` rather than duplicating it here.
+내부 주요 컴포넌트의 책임과 의존 관계를 설명합니다. ASCII 또는 Mermaid 등 필요한 표현 형식을 선택합니다.
 
-## Dependency Direction
+## Runtime and Data Flow
 
-- Keep `core/` independent from `app/`, `agents/`, HTTP, ORM, and provider SDKs.
-- Let `app/` own application composition and inject approved ports into `agents/`.
-- Keep `agents/` independent from HTTP routes and ORM implementations; it may depend on `core/` contracts.
-- Avoid circular imports.
-- Keep the agent runtime and Tool contracts testable without a full HTTP or CLI run.
+대표 요청이나 작업의 전체 실행·데이터 흐름, 필요한 상태 소유권 및 예외 경계를 설명합니다.
 
-## Configuration
+## Related Documents
 
-- Prefer explicit configuration objects over scattered constants.
-- Keep environment-specific values outside source code.
-- Document defaults that affect reproducibility, metrics, or model behavior.
+상세 설계는 복잡한 서브시스템에 독립적인 문서가 필요할 때만 `architecture/`에 작성하고 연결합니다. 문서가 존재하지 않는 링크는 추가하지 않습니다. 배포, 보안, 상태 등 별도 설명이 필요한 관점은 위 섹션을 확장하거나 추가합니다.
 
-## Architecture Changes
-
-When making a structural change, document:
-
-- The previous problem.
-- The new boundary.
-- The migration impact.
-- The validation needed.
-
-Long-lived choices belong in `docs/decisions/`.
+- [Agentic Engineering](agentic-engineering.md#architecture-and-design-rules): 개발·설계 원칙.
+- [ADR](decisions/README.md): 장기 기술 결정과 근거.

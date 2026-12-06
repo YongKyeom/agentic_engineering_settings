@@ -1,6 +1,6 @@
 # Agentic Engineering
 
-Use this guide for Codex, Claude, and human collaboration inside the project.
+Use this guide for development and architecture design rules, and for Codex, Claude, and human collaboration inside the project. The actual system description belongs in [Architecture](architecture.md).
 
 ## Default Collaboration Model
 
@@ -88,3 +88,31 @@ Follow [docs writing guidance](AGENTS.md) for record ownership and status format
 - Keep detailed specifications, ownership, verification, and lessons for long-running or multi-agent work in the Plan. Handoff holds only the summary and link.
 - The lead updates the same Plan after delegation and adjudication so agents share one objective and current status.
 - Create a separate Handoff or perform an explicit transfer only at the user's request, not merely because context is long.
+
+## Architecture and Design Rules
+
+Apply these rules when changing module boundaries, dependencies, data flow, or project layout. Document the actual system in [Architecture](architecture.md).
+
+### Single Responsibility
+
+- Keep each function and class focused on one responsibility.
+- Split derived responsibilities into helper functions or separate modules.
+- Define boundaries by input, output, and ownership.
+- If SRP increases complexity, pause and ask the user before over-splitting.
+
+### Configuration
+
+- Prefer explicit configuration objects over scattered constants.
+- Keep environment-specific values outside source code.
+- Document defaults that affect reproducibility, metrics, or model behavior.
+
+### Architecture Changes
+
+When making a structural change, document:
+
+- The previous problem.
+- The new boundary.
+- The migration impact.
+- The validation needed.
+
+Long-lived choices belong in `docs/decisions/`.

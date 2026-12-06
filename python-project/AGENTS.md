@@ -10,7 +10,7 @@ In case of a conflict, the following order of precedence applies:
 1. 현재 사용자의 명시적 지시
 2. [(선택) 작업 Plan](docs/plan/)
 3. [ADR](docs/decisions/README.md)
-4. [Architecture](docs/architecture.md)
+4. [Architecture](docs/architecture.md) and [architecture design rules](docs/agentic-engineering.md#architecture-and-design-rules)
 5. ...
 
 ## Project Defaults
@@ -28,8 +28,8 @@ In case of a conflict, the following order of precedence applies:
 - [Coding Convention](docs/coding-convention.md): Python style, docstrings, comments, typing, logging, validation.
 - [Git Convention](docs/git-convention.md): Commit message format and commit hygiene.
 - [Document Writing](docs/AGENTS.md): Writing, source verification, document templates, and record ownership.
-- [Architecture](docs/architecture.md): Module boundaries, SRP, dependency direction, project layout.
-- [Agentic Engineering](docs/agentic-engineering.md): Codex/Claude collaboration, sub-agent use, review discipline.
+- [Architecture](docs/architecture.md): Actual system/API boundaries, external integrations, major components, runtime flows, and links to subsystem designs where needed.
+- [Agentic Engineering](docs/agentic-engineering.md): Development and design rules (SRP, dependency direction, layout), Codex/Claude collaboration, sub-agent use, review discipline.
 - [Plans](docs/plan/README.md): PRDs, plans, task breakdowns, and local execution notes.
 - [Handoffs](docs/handoff/README.md): Session handoff format and local tracking rules.
 - [ADRs](docs/decisions/README.md): Durable technical decisions shared through Git.
@@ -140,6 +140,7 @@ Skills support these rules; current project instructions take precedence.
 | Local diff or hotfix review | `code-review`: identify concrete defects and apply fixes only within the requested mode |
 | Frozen functional acceptance bundle | `packet-review`: review Plan alignment and implementation together; reuse valid evidence instead of repeating the same broad review |
 | Document structure and wording | `writing-clearly-and-concisely` and `humanizer`: improve clarity and natural phrasing while preserving facts, conditions, uncertainty, and authorial voice |
+| System architecture documentation | `architecture-docs`: create, update, or audit evidence-based Markdown; use readable ASCII/Mermaid and split only independently useful subsystem designs |
 | Durable technical decisions | `decision-record`: update a related ADR first and record the settled rationale and impact |
 | Requested transfer or existing continuity note | `handoff`: keep current stage, evidence, blockers, and next action; detailed long-running work stays in the Plan |
 | Commit-message preparation and review | `git-commit-helper`: describe the actual diff and verification within the authorized Git scope |

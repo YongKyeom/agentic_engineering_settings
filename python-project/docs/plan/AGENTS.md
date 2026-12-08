@@ -1,17 +1,65 @@
-# Plan Directory Rules
+# Plan 관리 규칙
 
-Follow [docs writing guidance](../AGENTS.md) for status tables and Plan/Handoff ownership.
+[문서 지침](../AGENTS.md)과 루트 `AGENTS.md`의 Source of Truth를 따른다. Plan은 설계 정본이 아니라 **남은 일을 실행하는 안내서**다.
 
-- Plans own the shared goal, detailed specification, file ownership, dependencies, acceptance criteria, progress, verification, and lessons for long-running or multi-agent work.
-- Update the relevant existing Plan first. When a short task becomes long-running, move its details out of Handoff before continuing; leave only a summary and link there.
-- Make the Plan sufficient for multiple agents to pursue the same objective without reconstructing the conversation.
-- Put one status table at the top. Include every task, including completed and excluded items, with its owner, status, and next action or unblock condition. Link to the relevant section below when an item needs more detail.
-- Put the user confirmation table immediately below the status table. Keep it there even when no decision is pending.
-- The lead updates the top table after implementation, verification, review, integration, or commits. Keep purpose, decisions, and evidence in the linked sections below. Add a diagram where it clarifies a flow or dependency.
-- Summarize verification in compact tables: scope/commit, command, actual result, and artifact path/short hash. Distinguish Mock, real-model, Live, and external integration checks; mark unrun checks explicitly.
-- Keep only decisions and failure summaries needed to resume or explain a verdict. Store raw logs/screenshots outside the Plan; avoid chronological journals, and state conclusions rather than only listing links. Preserve completed Plans.
-- Keep Plans local by default. Multi-agent use does not require a commit. Follow user direction and `docs/.gitignore` when sharing is needed.
-- Do not add per-task Plan links to root `AGENTS.md`; its Source of Truth directory link is sufficient. Locate active Plans through task instructions or local Handoff.
-- Never link an untracked Plan from tracked documentation. Reference tracked shared Plans only when needed, not as a mandatory rotating root pointer.
-- Record durable technical decisions in `docs/decisions/` via `decision-record`, and link them from the Plan.
-- Use `YYYYMMDD_<slug>-plan.md` for plan filenames.
+## 소유권
+
+| 내용 | 둘 곳 |
+|---|---|
+| 운동 정책·카탈로그·AI 제품 계약 | 루트 Source of Truth에 지정한 정본 |
+| 구조·의존·상태·API 경계 | `docs/architecture.md`와 기능별 상세 문서 `docs/architecture/...` |
+| 결정 이유·기각 대안·변천 | 번호 ADR의 현재 본문·개정 이력 |
+| 미완 작업·순서·담당·완료 기준·현재 차단 | 활성 Plan 한 파일 |
+| 원문 로그·전체 hash·입력/소스 지문·반복 실행·행렬·회고 상세 | 비추적 `artifact/`의 기능별 근거 묶음 |
+
+- Plan이 정본을 덮어쓰거나 새 정책의 유일한 근거가 되어서는 안 된다. 결정이 나면 해당 정본부터 고치고 Plan에는 결과와 링크만 남긴다.
+- 사용자가 새 Plan을 지시한 경우 기존 Plan을 이력으로 보존하고 새 파일을 활성화한다. 낡은 전체 본문을 새 Plan에 복사하지 않는다.
+
+## 첫 화면과 구조
+
+항상 **현재 현황 → 컨펌 → 실행순서**로 시작한다. 이어 범위별 완료 기준·근거·재개 조건만 둔다.
+
+```markdown
+# <제품·작업명> Plan
+## 현재 현황
+현재 단계·다음 한 작업·코드 기준·앱 기동/검증의 차이
+
+| ID | 상태 | 작업 | 완료 범위·근거 | 다음 조치 |
+|---|---|---|---|---|
+
+## 컨펌
+위임 범위 안의 채택 / 실제로 남은 사용자 결정 / 차단 범위
+
+| 항목 | 상태 | 기준·논의안 | 정본·조건 |
+|---|---|---|---|
+
+## 실행순서
+선행 조건을 포함한 다음 작업
+## 작업별 완료 기준
+정본 링크·수정 경계·정상 인수 여정·필요 검증·중단 조건
+## 근거와 재개
+artifact manifest·보존할 입력·재전송 금지·외부 확인
+```
+
+- 상태는 `예정 / 진행 / 대기 / 완료 / 제외`만 사용한다. `대기`에는 담당·이유·해제 조건을 붙인다.
+- 한 작업의 상태는 한 행에서 관리한다. 같은 항목을 여러 진척표·날짜별 보고서로 중복 관리하지 않는다.
+- 작업명은 ID 없이도 의미를 알 수 있게 쓴다. 기존 필수 ID는 유지하고, 완료/제외 범위의 세부 대응은 artifact의 이관표로 보존할 수 있다.
+- 코드 완료·합성 검증·SDK 대역·보존 DB·HTTP·실모델·사람 실사용을 구별한다. 작은 PASS를 전체 서비스 완료로 확대하지 않는다.
+
+## 장기화 방지
+
+- 활성 Plan은 권장 **500줄·64 KiB 이내**로 관리한다. 이 수치는 필요한 내용을 지우라는 제한이 아니라 정리가 필요하다는 신호다. 큰 데이터표·과거 실행 원문을 Plan에 넣지 않는다.
+- 작업 시작 전 현재 단계와 미결 항목을 확인하고, 기능 묶음 마감 때 기존 행을 최신 결과로 교체한다. 끝난 경로의 반복 과정은 원문 manifest로 옮긴다.
+- 설계가 길어지면 책임별 정본으로, 실행 이력이 길어지면 `artifact/`로 이동한다. 상단 요약을 계속 추가해 본문 중복을 남기는 방식으로 해결하지 않는다.
+- 근거는 기능별 manifest의 경로·짧은 SHA와 대상 범위를 연결한다. 전체 SHA·커맨드 출력·모든 재실행 횟수는 manifest가 소유한다.
+- 새 행·분기를 추가하기 전에 정상 사용자 경로나 확인된 요구인지 확인한다. 희귀 합성 상황을 이유로 새 제품 상태·옵션·fallback·필수 gate를 늘리지 않는다.
+- 완료의 기준은 해당 정상 여정·필요 회귀·문서·필수 보완이 닫힌 상태다. 영향 없는 검증을 기계적으로 반복하지 않는다.
+
+## 보존과 새 스레드
+
+- 성공한 저장·승인·시작·기록·종료는 실행기 오류를 이유로 다시 보내지 않는다. 원 영수증을 확인하고 필요한 다음 경계만 잇는다.
+- 새 스레드는 루트·대상 `AGENTS.md` → 정본 지도 → 활성 Plan 상단 → 해당 작업의 근거만 읽는다. 과거 수개월의 원문 전체를 재탐색하는 것을 착수 조건으로 삼지 않는다.
+- 재개 안내에는 실제 다음 작업, 소스/입력 위치, 미검증 범위, 보존 대상만 둔다. Handoff와 Plan에 같은 상세 내용을 복제하지 않는다.
+- Plan은 기본적으로 비추적이다. 사용자 지시 없이 `.gitignore`와 폴더 관리 파일을 임의로 바꾸지 않는다.
+- 코드·주석·docstring·README·ADR·공유 문서는 Plan의 경로·이름·절 번호를 결정 근거로 인용하지 않는다. Plan이 정본과 로컬 artifact를 참조하는 방향만 허용한다.
+- 새 기본 파일명은 `YYYYMMDD_<slug>-plan.md`다.

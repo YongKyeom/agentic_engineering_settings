@@ -95,10 +95,9 @@ Apply these rules when changing module boundaries, dependencies, data flow, or p
 
 ### Single Responsibility
 
-- Keep each function and class focused on one responsibility.
-- Split derived responsibilities into helper functions or separate modules.
-- Define boundaries by input, output, and ownership.
-- If SRP increases complexity, pause and ask the user before over-splitting.
+- Keep functions and classes focused on coherent responsibilities defined by input, output, and ownership.
+- Extract helpers or modules only when separation improves cohesion, readability, or maintainability.
+- Preserve execution flows that human maintainers can trace, debug, modify, and extend without AI.
 
 ### Configuration
 

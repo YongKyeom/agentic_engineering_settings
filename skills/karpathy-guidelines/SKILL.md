@@ -6,7 +6,7 @@ license: MIT
 
 # Karpathy + Ponytail Coding Guidelines
 
-**Complete the requested behavior; minimize the complexity needed to deliver it.** Never use simplicity, a small diff, or token savings to justify missing requirements, skipped investigation, or inadequate verification. User instructions and project contracts set the quality bar. Scale the work to its impact.
+**Complete the requested behavior with the least justified complexity.** Optimize for human maintainability without AI assistance, not minimum code length. Never use simplicity, a small diff, or token savings to justify missing requirements, skipped investigation, or inadequate verification. User instructions and project contracts set the quality bar. Scale the work to its impact.
 For reviews, apply these criteria within the requested read/write scope.
 
 ## 1. Understand the Outcome and Scope
@@ -27,10 +27,10 @@ First check whether the requested outcome already works without a code change. I
 3. Use a suitable dependency already installed in the project.
 4. Write the smallest clear implementation needed to close the remaining gap.
 
-- Add abstractions, wrappers, options, or configuration only when current requirements or project contracts justify them.
-- Avoid redundant conversions and boilerplate. Keep values in the form expected by the platform or project boundary unless conversion serves a concrete requirement.
+- Add abstractions, helpers, wrappers, options, or configuration only when current requirements or project contracts justify them. Prefer clear execution flow over unnecessary indirection.
+- Avoid redundant conversions and boilerplate. Keep values in the form expected by the platform or project boundary unless conversion serves a concrete requirement. Prefer established parsers and serializers.
 - Before adding a dependency, weigh its reliability and maintenance benefits against its cost, especially for a small amount of code.
-- Prefer code a reader understands directly. Line count and diff size do not justify obscure expressions or incomplete behavior.
+- Prefer direct code and familiar domain terminology. Line count and diff size do not justify obscure expressions or incomplete behavior.
 - Among similarly simple solutions, prefer the one correct for relevant boundary cases. Do not invent unsupported scenarios to justify extra machinery.
 
 ## 3. Make a Focused, Complete Change
@@ -38,16 +38,16 @@ First check whether the requested outcome already works without a code change. I
 - Complete the affected paths identified during scoping. A small patch that leaves a broken integration is incomplete.
 - For bug fixes, inspect affected callers and address the cause at the appropriate boundary; verify that callers sharing that code still behave correctly.
 - Preserve the project's layers, interfaces, typing, documentation, and formatting conventions. Avoid unrelated cleanup, renaming, reformatting, or speculative features.
-- Remove imports, variables, and helpers made unused by your change. Leave unrelated pre-existing dead code alone; report it only when consequential.
+- Remove code, wrappers, dependencies, and tests made obsolete by your change. Leave unrelated pre-existing dead code alone; report it only when consequential.
 - Before finalizing, inspect your diff: every changed line must serve the requested outcome or its required verification. Simplify avoidable complexity introduced by your change without weakening behavior.
-- Preserve validation at trust boundaries, data-loss safeguards, security, accessibility, and required error handling when simplifying or moving code.
+- Make data contracts explicit through appropriate types or schemas, establish invariants at boundaries, and avoid redundant internal validation. Preserve validation at trust boundaries, data-loss safeguards, security, accessibility, and required error handling when simplifying or moving code.
 - Handle realistic failure modes; add defensive code only for conditions supported by the contract or evidence.
 - For a deliberate shortcut within the agreed requirements, record its limit and concrete revisit trigger near the implementation or in the project's designated record. Do not disguise an unmet requirement as a shortcut.
 
 ## 4. Verify the Requested Outcome
 
 - Choose the narrowest meaningful checks for the success criterion and affected behavior. Follow required project gates.
-- Reuse suitable tests. Add or update focused tests when existing coverage does not establish the changed behavior or reproduce the bug.
+- Reuse suitable tests. Add or update focused tests when existing coverage does not establish the changed behavior or reproduce the bug. Test observable contracts, meaningful invariants, and realistic failures, not incidental implementation.
 - For reproducible bugs, confirm a regression check fails for the expected reason before editing and passes after the fix. If reproduction is blocked, state the evidence and validation limits. For refactoring, compare relevant behavior before and after, reusing valid baseline evidence.
 - Match verification to the artifact: trivial text or formatting changes usually need inspection rather than new code tests. A successful build alone may not establish a behavioral contract.
 - Confirm the requested outcome as well as passing checks. Report blocked or unrun checks accurately; do not imply they passed.

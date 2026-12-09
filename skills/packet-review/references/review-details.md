@@ -7,10 +7,10 @@ Use these prompts when a bundle's contracts or risks need deeper inspection. The
 | Area | Questions and evidence |
 |---|---|
 | Direction and completeness | Does the implementation follow the latest Plan, ADRs, user decisions, and acceptance criteria? Are promised behaviors implemented and meaningfully tested? Check unapproved scope, hidden fallback, conflicting sources of truth, required legacy compatibility, migration, authority, and failure semantics. |
-| Correctness and contracts | Trace edge cases, closed enums, digest/replay binding, transaction and state transitions, ordering, idempotency, and fail-closed requirements where applicable. Inspect nested validation and trust-boundary bypasses such as `model_construct`. Tests should assert outcomes and invariants, not just successful execution. |
+| Correctness and contracts | Trace edge cases, closed enums, digest/replay binding, transaction and state transitions, ordering, idempotency, and fail-closed requirements where applicable. Inspect data contracts, nested or redundant validation, and trust-boundary bypasses such as `model_construct`. Tests should assert meaningful outcomes and invariants, not incidental implementation or mere execution. |
 | Types, security, and privacy | Check incorrect narrowing, unchecked `Any`, raw exceptions crossing typed boundaries, injection, secret/private-data exposure, and authority escalation. User-controlled content must not silently become trusted instructions, identifiers, or persisted evidence. Apply the project's actual trust model. |
 | Performance and operations | Inspect repeated semantic replay, CPU work blocking async paths, N+1 access, unbounded loops/memory, unnecessary provider calls, and misleading benchmarks. Capacity claims need representative fixtures and measurements; identify unmeasured claims rather than inventing numbers. |
-| Maintainability | Check dependency direction, mixed responsibilities, duplicated policy, hidden coupling, stale docs, and version ownership. Size is evidence only when it obscures responsibilities or makes defects hard to isolate. |
+| Maintainability | Check dependency direction, mixed responsibilities, duplicated policy, hidden coupling, unjustified complexity, obsolete dependencies, stale docs, and version ownership. Assess maintainability without AI assistance. Size is evidence only when it obscures responsibilities or makes defects hard to isolate. |
 
 ## Evidence tables
 

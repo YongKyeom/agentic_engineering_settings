@@ -6,7 +6,7 @@
 
 | 내용 | 둘 곳 |
 |---|---|
-| 운동 정책·카탈로그·AI 제품 계약 | 루트 Source of Truth에 지정한 정본 |
+| 도메인 정책·카탈로그·제품 계약 | `../../AGENTS.md`의 Source of Truth에 지정한 정본 |
 | 구조·의존·상태·API 경계 | `docs/architecture.md`와 기능별 상세 문서 `docs/architecture/...` |
 | 결정 이유·기각 대안·변천 | 번호 ADR의 현재 본문·개정 이력 |
 | 미완 작업·순서·담당·완료 기준·현재 차단 | 활성 Plan 한 파일 |

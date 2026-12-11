@@ -29,6 +29,7 @@ Read only the reference needed for the chosen view:
 | What systems, applications, or components are in scope? | [C4 syntax](references/c4-diagrams.md), when that notation is useful |
 | How are infrastructure resources connected? | [Architecture syntax](references/architecture-diagrams.md), when supported by the renderer |
 | How should styling, layout, embedding, or export work? | [Configuration and export](references/advanced-features.md) |
+| How do quantitative values trend, compare, or compose a whole? | [Charts](references/charts.md) |
 
 For other types, consult the relevant [official syntax documentation](https://mermaid.js.org/intro/syntax-reference.html), such as [state diagrams](https://mermaid.js.org/syntax/stateDiagram.html), [Gantt](https://mermaid.js.org/syntax/gantt.html), or [git graphs](https://mermaid.js.org/syntax/gitgraph.html). Verify less familiar syntax against the renderer's version.
 

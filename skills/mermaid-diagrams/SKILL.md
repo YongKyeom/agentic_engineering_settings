@@ -1,11 +1,11 @@
 ---
 name: mermaid-diagrams
-description: Create, edit, and validate Mermaid diagrams for software and process documentation, including flows, sequences, states, class models, ERDs, and architecture views. Use when Mermaid is requested or text-based diagrams suit the requested explanation; preserve a user's chosen diagram format.
+description: Create, edit, and validate Mermaid diagrams and lightweight data visualizations, including flows, sequences, states, class models, ERDs, architecture views, line charts, bar charts, and composition charts. Use when Mermaid is requested or text-based diagrams and charts suit the explanation; preserve the user's chosen format.
 ---
 
 # Mermaid Diagrams
 
-Produce a diagram that answers the user's question and remains easy to edit in its destination.
+Produce a diagram or chart that communicates the intended information clearly and remains easy to edit in its destination.
 
 ## Scope and diagram choice
 
@@ -14,6 +14,9 @@ Produce a diagram that answers the user's question and remains easy to edit in i
 - Choose the view from the question being answered. An architecture request does not require a C4 hierarchy, a database schema, or a source-code audit. Use supplied facts first; inspect relevant implementation only when the requested diagram needs it.
 - Keep facts, proposals, and unknowns distinct. Do not invent components, calls, cardinalities, protocols, or behavior to fill a view.
 - A diagram should clarify a relationship, sequence, state, or decision. Ordinary prose or a table may be sufficient. For publication-quality research figures, use the document's scientific and layout requirements rather than treating Mermaid as the default.
+- Use Mermaid charts for lightweight quantitative visualization in Markdown when the data, relationships, and required presentation fit the target renderer's capabilities. Prefer a table for exact-value lookup or a simple ASCII chart when rendering adds little value.
+- Preserve actual values, units, ordering, and uncertainty. Do not fabricate, silently aggregate, normalize, interpolate, or omit data to fit a chart.
+- For complex statistical graphics, dense datasets, advanced chart types, interactive dashboards, or publication-quality figures, use an appropriate visualization tool rather than forcing Mermaid.
 
 Read only the reference needed for the chosen view:
 

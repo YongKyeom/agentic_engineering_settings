@@ -22,6 +22,7 @@
 | `configure-context7.py` | 선택한 클라이언트에 Context7 원격 MCP를 전역 등록한다. |
 | `herdr.sh` | Herdr TUI와 플러그인을 설치하고 기본 설정과 CLI 연동을 적용한다. |
 | `configure-herdr.py` | 기존 TOML을 보존하면서 Herdr 설정을 병합하고 공식 Markdown과 전역 조건부 지침을 갱신한다. |
+| `configure-file-viewer.py` | 설치된 파일 뷰어의 예제 기반 설정과 외부 렌더러 경로를 병합한다. |
 | `herdr.zsh` | `herdr`의 프로젝트별 세션을 선택하고 zsh의 `codex`를 기본적으로 `--no-daemon`으로 실행한다. |
 
 ## 실행 순서
@@ -137,8 +138,13 @@ macOS·Linux를 대상으로 하며 `uv`가 필요하다. zsh, htop, Python 3, H
 | [Shepherdr](https://github.com/eliasstravik/shepherdr/tree/v2.0.0) | `v2.0.0` | `prefix+shift+s` | `herdr plugin action invoke open --plugin herdr-projects` |
 | [reviewr](https://github.com/persiyanov/herdr-reviewr/tree/v0.52.2) | `v0.52.2` | `prefix+shift+f` | `herdr plugin action invoke open --plugin persiyanov.reviewr` |
 | [Herdr Mermaid Preview](https://github.com/Volpestyle/herdr-plugin-mermaid-preview/tree/b5c88991c5cc76d3887a3ae028dcedc438cce88f) | `b5c8899` | `prefix+v` | `herdr plugin action invoke dev.volpestyle.mermaid-preview.open` |
+| [herdr-file-viewer](https://github.com/smarzban/herdr-file-viewer/tree/d17a068ee753daf5ba205bafd59c130b81b8c6c0) | `v1.18.0` | `prefix+shift+e` | `herdr plugin action invoke open-file-viewer-tab --plugin herdr-file-viewer` |
+
+Herdr 셋업은 플러그인의 `scripts/install-renderers.sh`를 실행해 `glow`, `delta`, `bat`을 설치하고, `config.example.toml`을 바탕으로 플러그인 전역 `config.toml`을 생성한다. 각 렌더러는 탐지된 절대 경로로 저장하며, Markdown에는 `glow -s dark -w 0 -`, diff에는 `delta --dark`, 코드에는 줄 번호와 파일명을 표시하는 `bat` 명령을 설정한다. 기존 config 파일이 있으면 다른 설정과 주석을 보존하며 변경 전 백업한다.
 
 Prefix를 누르고 뗀 뒤 Shift와 각 글자를 누른다. 기본 Prefix는 `Ctrl+b`다. 같은 키가 이미 사용자 설정에 있으면 기존 설정을 유지한다.
+
+`prefix+shift+g`는 `lazygit`을 새 탭에서 연다. 이 단축키를 사용하려면 `lazygit` 실행 파일이 PATH에 있어야 한다.
 
 Mermaid Preview는 Codex 또는 Claude Code 세션의 Mermaid 코드 블록을 Herdr 탭에 표시한다. Node.js 22.12 이상이 필요하며, 에이전트별 Herdr 세션 연동은 `./setup/herdr.sh codex` 또는 `./setup/herdr.sh claude`에서 설치한다. TUI에서 보려면 Kitty 그래픽을 지원하는 터미널(예: Ghostty)이 필요하다. 설정 스크립트는 `[experimental] kitty_graphics = true`를 켠다. 처음 활성화한 뒤에는 Herdr 클라이언트를 한 번 분리했다가 다시 연결해야 그래픽 지원을 협상한다. 단축키 대신 `herdr plugin action invoke dev.volpestyle.mermaid-preview.open`으로 직접 열 수도 있다.
 
@@ -167,6 +173,18 @@ key = "prefix+m"
 type = "popup"
 command = "htop"
 description = "시스템 리소스 확인"
+
+[[keys.command]]
+key = "prefix+shift+e"
+type = "plugin_action"
+command = "herdr-file-viewer.open-file-viewer-tab"
+description = "open file viewer in tab"
+
+[[keys.command]]
+key = "prefix+shift+g"
+type = "shell"
+command = "herdr tab new -- lazygit"
+description = "open lazygit in new tab"
 
 [ui]
 tab_bar_position = "top"

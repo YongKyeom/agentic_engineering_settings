@@ -69,3 +69,14 @@ install_plugin ray.plugin-manager speardragon/herdr-plugin-manager v0.6.0
 install_plugin herdr-projects eliasstravik/shepherdr v2.0.0
 install_plugin persiyanov.reviewr persiyanov/herdr-reviewr v0.52.2
 install_plugin dev.volpestyle.mermaid-preview Volpestyle/herdr-plugin-mermaid-preview b5c88991c5cc76d3887a3ae028dcedc438cce88f
+install_plugin herdr-file-viewer smarzban/herdr-file-viewer d17a068ee753daf5ba205bafd59c130b81b8c6c0
+
+file_viewer_root="$(herdr plugin list --json | python3 -c '
+import json
+import sys
+
+plugins = json.load(sys.stdin)["result"]["plugins"]
+print(next(plugin["plugin_root"] for plugin in plugins if plugin["plugin_id"] == "herdr-file-viewer"))
+')"
+bash "$file_viewer_root/scripts/install-renderers.sh"
+uv run "$script_dir/configure-file-viewer.py"

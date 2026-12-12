@@ -64,11 +64,13 @@ def merge_codex_terminal_environment(document: dict) -> None:
 def merge_plugin_keybindings(document: dict) -> None:
     keys = document.setdefault("keys", tomlkit.table())
     commands = keys.setdefault("command", tomlkit.aot())
-    for key, action, description in (
-        ("prefix+shift+m", "ray.plugin-manager.open", "Plugin Manager"),
-        ("prefix+shift+s", "herdr-projects.open", "Shepherdr"),
-        ("prefix+shift+f", "persiyanov.reviewr.open", "reviewr diff"),
-        ("prefix+v", "dev.volpestyle.mermaid-preview.open", "Mermaid preview"),
+    for key, action_type, action, description in (
+        ("prefix+shift+m", "plugin_action", "ray.plugin-manager.open", "Plugin Manager"),
+        ("prefix+shift+s", "plugin_action", "herdr-projects.open", "Shepherdr"),
+        ("prefix+shift+f", "plugin_action", "persiyanov.reviewr.open", "reviewr diff"),
+        ("prefix+v", "plugin_action", "dev.volpestyle.mermaid-preview.open", "Mermaid preview"),
+        ("prefix+shift+e", "plugin_action", "herdr-file-viewer.open-file-viewer-tab", "open file viewer in tab"),
+        ("prefix+shift+g", "shell", "herdr tab new -- lazygit", "open lazygit in new tab"),
     ):
         if any(command.get("key") == key for command in commands) or any(
             value == key or (isinstance(value, list) and key in value)
@@ -77,7 +79,7 @@ def merge_plugin_keybindings(document: dict) -> None:
         ):
             continue
         binding = tomlkit.table()
-        binding.update(key=key, type="plugin_action", command=action, description=description)
+        binding.update(key=key, type=action_type, command=action, description=description)
         commands.append(binding)
 
 

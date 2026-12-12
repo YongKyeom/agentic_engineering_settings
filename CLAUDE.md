@@ -28,6 +28,7 @@
 - Outside Herdr, continue ordinary work with the available shell tools. Installation, configuration, and `--skill` export are allowed there; do not inspect or control another Herdr session from outside a managed pane.
 - In Herdr, prefer the caller's context and explicit IDs, preserve the user's focus, and follow the official skill's task-selection and coordination rules. Being inside Herdr alone does not authorize pane creation, delegation, input to another agent, or session shutdown.
 - Follow RTK rules for Herdr commands too: use `rtk proxy herdr ...` or `rtk proxy hc ...` to preserve CLI output. Do not auto-launch bare `herdr` to detect the environment.
+- When `HERDR_ENV=1` and the user asks to open or show a file/line in the file viewer, resolve a repo-relative `path` (or `path:line` / `path:start-end`) and run `HERDR_FILE_VIEWER_OPEN="<path:line>" rtk proxy herdr plugin action invoke open-file-viewer-tab --plugin herdr-file-viewer` (use `open-file-viewer` if a split pane is explicitly requested).
 
 ## Agentic Engineering
 

@@ -175,6 +175,9 @@ class ConfigureHerdrTests(unittest.TestCase):
                     "prefix+shift+m": "ray.plugin-manager.open",
                     "prefix+shift+s": "herdr-projects.open",
                     "prefix+shift+f": "persiyanov.reviewr.open",
+                    "prefix+v": "dev.volpestyle.mermaid-preview.open",
+                    "prefix+shift+e": "herdr-file-viewer.open-file-viewer-tab",
+                    "prefix+shift+g": "herdr tab new -- lazygit",
                 },
             )
             self.assertFalse(parsed["onboarding"])

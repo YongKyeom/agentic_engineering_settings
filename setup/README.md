@@ -137,7 +137,7 @@ macOS·Linux를 대상으로 하며 `uv`가 필요하다. zsh, htop, Python 3, H
 | [Plugin Manager](https://github.com/speardragon/herdr-plugin-manager/tree/v0.6.0) | `v0.6.0` | `prefix+shift+m` | `herdr plugin action invoke open --plugin ray.plugin-manager` |
 | [Shepherdr](https://github.com/eliasstravik/shepherdr/tree/v2.0.0) | `v2.0.0` | `prefix+shift+s` | `herdr plugin action invoke open --plugin herdr-projects` |
 | [reviewr](https://github.com/persiyanov/herdr-reviewr/tree/v0.52.2) | `v0.52.2` | `prefix+shift+f` | `herdr plugin action invoke open --plugin persiyanov.reviewr` |
-| [Herdr Mermaid Preview](https://github.com/Volpestyle/herdr-plugin-mermaid-preview/tree/b5c88991c5cc76d3887a3ae028dcedc438cce88f) | `b5c8899` | `prefix+v` | `herdr plugin action invoke dev.volpestyle.mermaid-preview.open` |
+| [Herdr Mermaid Preview](https://github.com/Volpestyle/herdr-plugin-mermaid-preview/tree/b5c88991c5cc76d3887a3ae028dcedc438cce88f) | `b5c8899` | `prefix+shift+v` | `herdr plugin action invoke dev.volpestyle.mermaid-preview.open` |
 | [herdr-file-viewer](https://github.com/smarzban/herdr-file-viewer/tree/d17a068ee753daf5ba205bafd59c130b81b8c6c0) | `v1.18.0` | `prefix+shift+e` | `herdr plugin action invoke open-file-viewer-tab --plugin herdr-file-viewer` |
 
 Herdr 셋업은 플러그인의 `scripts/install-renderers.sh`를 실행해 `glow`, `delta`, `bat`을 설치하고, `config.example.toml`을 바탕으로 플러그인 전역 `config.toml`을 생성한다. 각 렌더러는 탐지된 절대 경로로 저장하며, Markdown에는 `glow -s dark -w 0 -`, diff에는 `delta --dark`, 코드에는 줄 번호와 파일명을 표시하는 `bat` 명령을 설정한다. 기존 config 파일이 있으면 다른 설정과 주석을 보존하며 변경 전 백업한다.

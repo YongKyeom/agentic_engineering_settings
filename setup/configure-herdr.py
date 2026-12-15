@@ -68,7 +68,7 @@ def merge_plugin_keybindings(document: dict) -> None:
         ("prefix+shift+m", "plugin_action", "ray.plugin-manager.open", "Plugin Manager"),
         ("prefix+shift+s", "plugin_action", "herdr-projects.open", "Shepherdr"),
         ("prefix+shift+f", "plugin_action", "persiyanov.reviewr.open", "reviewr diff"),
-        ("prefix+v", "plugin_action", "dev.volpestyle.mermaid-preview.open", "Mermaid preview"),
+        ("prefix+shift+v", "plugin_action", "dev.volpestyle.mermaid-preview.open", "Mermaid preview"),
         ("prefix+shift+e", "plugin_action", "herdr-file-viewer.open-file-viewer-tab", "open file viewer in tab"),
         ("prefix+shift+g", "shell", "herdr tab new -- lazygit", "open lazygit in new tab"),
     ):

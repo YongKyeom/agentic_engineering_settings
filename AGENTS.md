@@ -128,6 +128,11 @@ Always follow `karpathy-guidelines` when writing or modifying any code.
 - `mermaid-diagrams`: Use for software/process diagrams such as flowcharts, sequence diagrams, ERDs, state diagrams, and lightweight technical documentation diagrams.
 - `excalidraw`: Use for rough sketches, planning diagrams, and editable concept sketches.
 
+### Terminal output only
+
+- Prefer simple Mermaid `flowchart TD` for flows. Keep labels on one line under 35 characters. Avoid `style`, `classDef`, `linkStyle`, `subgraph`, `<br/>`, and `\n`.
+- Use narrow ASCII charts for numeric trends and comparisons. Fall back to ASCII for unsupported diagrams. These limits do not apply to Markdown files.
+
 ## Project Instructions
 
 - Repository-local instruction files may add stricter rules for a project.

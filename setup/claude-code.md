@@ -82,6 +82,22 @@ claude plugin install codex@openai-codex
 claude plugin list
 ```
 
+### 4.1 Mermaid 렌더링 플러그인
+
+`setup/claude-code.sh`는 [claude-code-mermaid](https://github.com/gecm0/claude-code-mermaid)를 사용자 범위로 설치하고 활성화한다. 플러그인은 Mermaid 답변 블록을 터미널에서 Unicode 도형으로 바꿔 보여준다. 대화 내용과 Markdown 파일은 Mermaid 원문으로 유지한다.
+
+요구 사항은 Node.js 18 이상과 Claude Code 2.1.273 이상이다. Flowchart, sequence, state, class, ER 다이어그램을 지원한다. 렌더링이 안 되거나 터미널 폭에 맞지 않으면 원문과 이유를 표시한다. 로컬 렌더러만 사용하며 브라우저를 열지 않는다.
+
+수동 설치 또는 복구:
+
+```sh
+claude plugin marketplace add gecm0/claude-code-mermaid
+claude plugin install claude-code-mermaid@claude-code-mermaid
+claude plugin list
+```
+
+설치 후 Claude Code를 재시작해야 hook이 로드된다.
+
 ## 5. settings.json 설정
 
 `~/.claude/settings.json`에 다음 항목을 설정한다.

@@ -71,7 +71,7 @@ Antigravity만 사용한다면 clone 후 `./setup/antigravity.sh`부터 실행�
 
 `dev-env.sh`는 `~/.zshrc`, `~/.tmux.conf`, `~/.p10k.zsh`를 항상 repo 기준으로 덮어쓴다. 기존 설정이 있어도 그대로 덮어씌워진다.
 
-`setup/codex.sh`와 `setup/claude-code.sh`는 최신 RTK와 Serena도 전역 설치한다. MCP와 hook만 구성하려면 `./setup/rtk.sh` 다음 `./setup/serena.sh`를 실행한다. 기존 설정 백업, hook 공존 방식, 수동 설치는 [setup 가이드](setup/README.md#rtk와-serena-전역-설치)를 참고한다.
+`setup/codex.sh`와 `setup/claude-code.sh`는 최신 RTK와 Serena도 전역 설치한다. Claude Code 셋업은 Codex 플러그인과 Mermaid 터미널 렌더링 플러그인도 사용자 범위로 설치한다. MCP와 hook만 구성하려면 `./setup/rtk.sh` 다음 `./setup/serena.sh`를 실행한다. 기존 설정 백업, hook 공존 방식, 수동 설치는 [setup 가이드](setup/README.md#rtk와-serena-전역-설치)를 참고한다.
 
 Codex, Claude Code, Antigravity 셋업은 라이브러리 공식 문서 조회용 Context7 MCP를 각 클라이언트의 전역 설정에 등록한다. [Context7 단독 설치](setup/README.md#context7-mcp).
 

@@ -316,7 +316,12 @@ RTK는 셸 명령 rewrite를 담당하고 Serena는 reminder와 plan 제한을 �
 
 전역 설정 후 Codex와 Claude Code를 재시작한다. Codex에서는 `/hooks`로 로드 상태를, 두 클라이언트에서는 `/mcp`로 Serena 연결을 확인한다. 프로젝트 hook에 대한 trust 요청이 있으면 해당 클라이언트에서 검토한다.
 
-MCP 실행 인자에 `--open-web-dashboard false`를 지정해 Serena가 시작될 때 대시보드를 브라우저에 자동으로 열지 않도록 한다. 대시보드 서버는 유지하므로 필요하면 표시된 로컬 주소로 직접 접속할 수 있다. 다른 실행 경로에서도 자동 열기를 끄려면 `~/.serena/serena_config.yml`의 `web_dashboard_open_on_launch`를 `false`로 설정한다.
+MCP 실행 인자에 `--open-web-dashboard false`를 지정해 Serena 시작 때 대시보드 창이 자동으로 열리지 않게 한다. 대시보드 서버는 유지되므로 필요하면 표시된 로컬 주소로 직접 접속할 수 있다. 인터페이스를 기본 브라우저로 고정하고 자동 열기도 끄려면 전역 설정 파일 `~/.serena/serena_config.yml`에 다음을 설정한다. `web_dashboard_interface`는 전역 설정 항목이며 `.serena/project.yml`에서 프로젝트별로 지정할 수 있는 항목은 아니다.
+
+```yaml
+web_dashboard_interface: browser
+web_dashboard_open_on_launch: false
+```
 
 ### 검증과 문제 해결
 

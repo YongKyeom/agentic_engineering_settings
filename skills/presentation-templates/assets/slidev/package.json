@@ -1,0 +1,19 @@
+{
+  "name": "presentation-template-deck",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "slidev",
+    "build": "slidev export --output slides.pdf"
+  },
+  "dependencies": {
+    "@slidev/cli": "53.5.2",
+    "@slidev/theme-default": "0.25.0"
+  },
+  "devDependencies": {
+    "playwright-chromium": "1.66.1"
+  },
+  "engines": {
+    "node": ">=22.22.0"
+  }
+}

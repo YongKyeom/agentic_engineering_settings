@@ -338,3 +338,57 @@ claude mcp get serena
 일반 명령으로 `rtk`를 직접 실행할 때는 PATH에 설치 디렉터리가 필요하다. Codex의 `shell_environment_policy.inherit = "core"` 환경에서 찾지 못하면 RTK 설치 디렉터리를 해당 정책의 PATH에 추가하거나, 실행 가능한 절대 경로를 사용한다. 스크립트가 등록하는 hook과 MCP는 절대 경로를 사용한다. `rtk.sh codex`는 기존 설치 방식과 같이 `/usr/local/bin/rtk` symlink 생성을 시도한다. 권한이 없고 대화형 sudo도 사용할 수 없으면 복구 명령을 출력한다.
 
 공식 참고: [RTK quick start](https://www.rtk-ai.app/docs/getting-started/quick-start/), [Serena client 설정](https://github.com/oraios/serena/blob/main/docs/02-usage/030_clients.md).
+
+## 발표자료 도구
+
+저장소의 `presentation-templates`는 시안과 서식을, `presentation-slidev`는 PDF 제작을 담당한다. 문구 검수에는 `humanizer`를 사용한다. Codex와 Claude Code, Antigravity CLI의 전체 셋업은 이 세 스킬을 복사한다. Antigravity 데스크톱과 기존 환경에서는 아래 명령으로 발표자료 관련 스킬만 설치할 수 있다.
+
+### 기존 환경에 스킬 복사
+
+macOS와 WSL·Linux에서 저장소 루트로 이동한 뒤 사용할 클라이언트의 설치 줄을 선택한다. WSL에서 실행하는 클라이언트는 WSL 안에 설치한다. 같은 이름의 파일은 저장소 버전으로 갱신되므로 개인 수정본은 먼저 보관한다.
+
+```sh
+install_presentation_skills() {
+  mkdir -p "$1" || return 1
+  for skill in presentation-templates presentation-slidev humanizer; do
+    mkdir -p "$1/$skill" || return 1
+    cp -R "skills/$skill/." "$1/$skill/" || return 1
+    test -s "$1/$skill/SKILL.md" || return 1
+  done
+  test -s "$1/presentation-templates/assets/pptx/architecture.pptx"
+}
+
+install_presentation_skills "${CODEX_HOME:-$HOME/.codex}/skills"
+install_presentation_skills "${CLAUDE_CONFIG_DIR:-$HOME/.claude}/skills"
+install_presentation_skills "${ANTIGRAVITY_CLI_CONFIG_DIR:-$HOME/.gemini/config}/skills"
+install_presentation_skills "$HOME/.gemini/antigravity/skills"
+```
+
+이전 `dark-theme-pdf` 스킬을 사용했다면 새 설치본의 `assets/slidev/legacy-dark-magenta/`를 확인한 뒤 기존 스킬 폴더를 검색 경로 밖으로 옮긴다. [HTML 시안](../skills/presentation-templates/assets/preview.html)과 [PPTX 예시](../skills/presentation-templates/assets/pptx/architecture.pptx)는 바로 열 수 있다.
+
+### Slidev와 공식 PPTX 스킬
+
+번들 스타터의 Node.js 요구 버전은 22.22.0 이상이다. 기존 덱에서는 프로젝트 로컬 의존성과 잠금 파일을 따른다. 아래 명령은 전역 Slidev와 Anthropic의 공식 PPTX 스킬을 설치한다. RTK를 설치하지 않은 환경에서는 명령 앞의 `rtk proxy`를 생략한다.
+
+```sh
+rtk proxy npm install -g @slidev/cli@latest
+rtk proxy slidev --version
+rtk proxy npx --yes skills add anthropics/skills --skill pptx -g -a codex claude-code -y --no-telemetry
+```
+
+위 명령은 공식 `pptx` 패키지를 `~/.agents/skills/pptx`에 놓는다. Antigravity CLI와 데스크톱에서 이 패키지를 처음 연결하려면 아래 명령을 사용한다. 이미 같은 이름의 설치본이 있으면 대상부터 확인한다.
+
+```sh
+agy_skills="${ANTIGRAVITY_CLI_CONFIG_DIR:-$HOME/.gemini/config}/skills"
+rtk proxy mkdir -p "$agy_skills" "$HOME/.gemini/antigravity/skills"
+for target in "$agy_skills/pptx" "$HOME/.gemini/antigravity/skills/pptx"; do
+  if [ ! -e "$target" ] && [ ! -L "$target" ]; then
+    rtk proxy ln -s "$HOME/.agents/skills/pptx" "$target"
+  fi
+  test -s "$target/SKILL.md" || echo "설치 경로 확인 필요 $target"
+done
+```
+
+`presentation-slidev`와 `presentation-templates`는 이 저장소에서 관리하며 클라이언트 셋업에서 복사한다. WSL·Linux의 기존 클라이언트에 스킬만 설치할 때는 [스킬 복사와 스타터 실행](../skills/presentation-templates/references/platforms.md)을 참고한다. 출력과 호환성은 [공식 Slidev 문서](https://sli.dev/guide/exporting)와 [Anthropic PPTX 스킬](https://github.com/anthropics/skills/tree/main/skills/pptx)을 참고한다.
+
+macOS의 LibreOffice로 PPTX를 PDF로 미리볼 때 한글이 네모로 나오면 `pdffonts`로 대체 글꼴을 확인한다. 원본 PPTX에 지정 서체와 한글 텍스트가 있다면, 해당 서체가 설치된 디렉터리를 포함하는 Fontconfig 설정을 렌더 명령의 `FONTCONFIG_FILE`에 지정하고 별도 임시 프로필에서 다시 확인한다.

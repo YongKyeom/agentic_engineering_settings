@@ -1,0 +1,42 @@
+/* Palette values from palettes.json. */
+:root, [data-palette="light"] {
+  --pt-background: #FFFFFF;
+  --pt-text: #17212B;
+  --pt-muted: #536276;
+  --pt-heading: #17324D;
+  --pt-accent: #17324D;
+  --pt-series: #356C66;
+  --pt-surface: #F1F5F8;
+  --pt-border: #D5DFE8;
+  --pt-table-header: #EDF1F4;
+  --pt-table-header-text: #233443;
+  --pt-alert: #B42318;
+}
+
+html.dark, [data-palette="dark"] {
+  --pt-background: #0C0D12;
+  --pt-text: #F4F5F8;
+  --pt-muted: #A6ACB6;
+  --pt-heading: #F4F5F8;
+  --pt-accent: #FF2D78;
+  --pt-series: #89C3B9;
+  --pt-surface: #15161E;
+  --pt-border: #39404F;
+  --pt-table-header: #252933;
+  --pt-table-header-text: #EAEDF4;
+  --pt-alert: #FFAA9E;
+}
+
+[data-palette="warm"], .pt-warm {
+  --pt-background: #FAF8F4;
+  --pt-text: #27231F;
+  --pt-muted: #62584F;
+  --pt-heading: #713C2B;
+  --pt-accent: #713C2B;
+  --pt-series: #526C59;
+  --pt-surface: #F0EBE4;
+  --pt-border: #D8CFC3;
+  --pt-table-header: #EEE8DF;
+  --pt-table-header-text: #493A32;
+  --pt-alert: #942E24;
+}

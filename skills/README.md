@@ -10,7 +10,6 @@
 | `agent-md-refactor` | 필수 실행 요약과 의미를 보존하며 agent 지침 재구성 | 실제 적재 방식·문서 책임·링크를 확인하는 구조 정리 |
 | `architecture-docs` | 코드·요구사항 기반 시스템 아키텍처 작성·현행화·정합성 검토 | 단일 `docs/architecture.md` 기본, 필요시 서브시스템 상세 문서 분리; ASCII/Mermaid 선택 |
 | `code-review` | 국소 diff·파일·hotfix 검토, 명시적으로 요청한 수정 | 읽기 전용 기본; 기능 인수 검수와 범위 구분 |
-| `dark-theme-pdf` | 다크+마젠타 하우스 테마로 발표자료 작성 후 PDF 내보내기 | 다크 테마 덱, `presentation-slidev`에 빌드 위임 |
 | `decision-record` | 기존 기록을 우선 보완하며 지속적인 기술 결정과 근거 기록 | 공유 ADR 작성·갱신; Git 작업은 요청 권한에 따름 |
 | `deep-research` | 여러 원자료를 비교·검증하고 출처가 있는 답변 작성 | 자료의 독립성·시점·상충 결과와 확인 한계 구분 |
 | `excalidraw` | 편집 가능한 스케치와 기존 scene의 생성·조회·수정 | 작은 수정은 직접 처리; 큰 작업만 필요시 총괄이 위임 |
@@ -22,6 +21,7 @@
 | `mermaid-diagrams` | 질문에 맞는 Mermaid 작성·수정·렌더 검증 | 실제 renderer 버전·문서 크기에 맞는 표현 선택; 로컬 CLI 기반 Markdown 일괄 검증 |
 | `packet-review` | 동결된 기능 묶음의 계획 정합성·코드 품질 통합 리뷰 | 기능 인수 경계·고위험 변경·PR 전달 전; 대형 묶음은 범위 분할 후 단일 판정 |
 | `presentation-slidev` | Slidev 발표자료 작성과 PDF 렌더링 워크플로우 | 학위논문/기술 발표 |
+| `presentation-templates` | 발표자료의 팔레트·레이아웃 선택, HTML 시안, 재사용 가능한 스타터 | 기술·연구 발표, 업무 공유, 개발자 모임 |
 | `requirements-clarity` | 기존 문맥을 조사하고 구현을 바꾸는 미결 결정만 확인 | 요구사항·권한·완료 기준의 불확실성 해소 |
 | `skill-judge` | skill의 발동·사용자 의도·권한·실제 동작을 근거로 검수 | 형식 요건과 설계 권고를 구분하는 패키지 리뷰 |
 | `structured-prompt-template` | provider-neutral tagged Jinja2 system prompt 설계·검증 | native Tool calling, OpenAI-compatible API, vLLM, text-only Tool protocol |
@@ -105,10 +105,10 @@ flowchart, sequence diagram, ERD, state diagram과 시스템 구조를 설명하
 `excalidraw`는 기존 ID·geometry·text/arrow binding·이미지 자산을 보존하며 scene을 편집한다. 크기와 관련 요소부터 좁혀 읽고, 큰 비교·배치 작업만 유용할 때 총괄이 위임한다. JSON 구조 검사와 실제 편집·렌더 확인을 구분한다.
 
 `presentation-slidev`는 Slidev로 발표자료를 만들고 PDF로 렌더링할 때 사용한다.
-코드, Mermaid, 수식, 반복 렌더링이 많은 기술 발표에 맞춰져 있다.
+기존 프로젝트의 잠긴 버전과 명령을 우선하며, [공식 Slidev 스킬](https://sli.dev/guide/work-with-ai#skills)의 미리보기와 출력 검수 절차를 반영한다.
+편집 가능한 PowerPoint를 직접 만들거나 수정할 때는 [Anthropic의 `pptx`](https://github.com/anthropics/skills/tree/main/skills/pptx)를 사용한다. [별도 설치 방법](../setup/README.md#발표자료-도구)을 따른다.
 
-`dark-theme-pdf`는 다크+마젠타 하우스 테마(배경 `#0c0d12`, 강조 `#ff2d78`, Pretendard)로 발표자료를 만들 때 사용한다.
-디자인 시스템(`assets/style.css`)과 슬라이드 골격, 컴포넌트 패턴만 제공하고 실제 scaffold/export/검수 루프는 `presentation-slidev`에 위임한다.
+[`presentation-templates`](presentation-templates/SKILL.md)는 발표 목적에 맞는 팔레트, 레이아웃, 정보 밀도를 고를 때 사용한다. [HTML 비교 시안](presentation-templates/assets/preview.html)과 편집용 Slidev·PPTX 스타터를 제공한다. 기존 다크·마젠타 하우스 스타일은 [보존한 프리셋](presentation-templates/references/dark-magenta.md)에서 사용한다.
 
 ## 관리 원칙
 

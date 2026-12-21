@@ -69,6 +69,8 @@ cd agent_settings
 
 Antigravity만 사용한다면 clone 후 `./setup/antigravity.sh`부터 실행하면 된다. 공통 셸 환경이나 Codex·Claude Code 설치는 필요 없다. [Antigravity 셋업 가이드](setup/README.md#antigravity-cli).
 
+발표자료의 팔레트와 레이아웃을 고르거나 시안을 비교할 때는 [`presentation-templates`](skills/presentation-templates/SKILL.md)를 사용한다. PDF는 `presentation-slidev`, 편집 가능한 PowerPoint는 Anthropic `pptx`로 제작한다. [발표자료 도구 설치](setup/README.md#발표자료-도구)
+
 `dev-env.sh`는 `~/.zshrc`, `~/.tmux.conf`, `~/.p10k.zsh`를 항상 repo 기준으로 덮어쓴다. 기존 설정이 있어도 그대로 덮어씌워진다.
 
 `setup/codex.sh`와 `setup/claude-code.sh`는 최신 RTK와 Serena도 전역 설치한다. Claude Code 셋업은 Codex 플러그인과 Mermaid 터미널 렌더링 플러그인도 사용자 범위로 설치한다. MCP와 hook만 구성하려면 `./setup/rtk.sh` 다음 `./setup/serena.sh`를 실행한다. 기존 설정 백업, hook 공존 방식, 수동 설치는 [setup 가이드](setup/README.md#rtk와-serena-전역-설치)를 참고한다.
@@ -131,7 +133,7 @@ Codex, Claude Code, Antigravity 셋업은 Herdr TUI와 각 CLI의 공식 연동�
 | `decision-record` | 장기 기술 결정을 ADR로 기록 (산출물은 각 프로젝트 `docs/decisions/`) |
 | `structured-prompt-template` | provider-neutral XML 스타일 Jinja2 system prompt 설계·검증 |
 | `presentation-slidev` | Slidev로 발표자료 작성 및 반복 수정 (학위논문/사이드 프로젝트) |
-| `dark-theme-pdf` | 다크+마젠타 하우스 테마 발표자료를 PDF로 생성 (presentation-slidev에 빌드 위임) |
+| `presentation-templates` | 발표자료 팔레트·레이아웃, HTML 비교 시안, Slidev·PPTX 스타터 |
 | `architecture-docs` | Markdown 아키텍처 작성·현행화·정합성 검토, ASCII/Mermaid 선택, 필요시 상세 문서 분리 |
 | `mermaid-diagrams` | Mermaid 다이어그램 작성·편집 및 Markdown 일괄 렌더링 검증 |
 | `excalidraw` | 러프 스케치 다이어그램 |

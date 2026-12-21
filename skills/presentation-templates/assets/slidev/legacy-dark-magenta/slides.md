@@ -1,7 +1,8 @@
 ---
-# dark-theme-pdf 템플릿 — 채워 넣고 불필요한 슬라이드는 지우세요.
+# 저장된 다크·마젠타 템플릿 — 채워 넣고 불필요한 슬라이드는 지우세요.
 # 이미지는 이 파일 옆 ./images/ 에 두고 상대경로로 참조합니다 (선행 / 금지, mdc:true 금지).
 theme: default
+colorSchema: dark
 title: "{ { 발표 제목 } }"   # YAML 값엔 따옴표 필수 ({ { } } 가 flow-mapping 으로 파싱돼 깨짐)
 fonts:
   provider: none
@@ -209,7 +210,7 @@ layout: default
 
 <div class="slide-body">
 
-<img src="./images/{ { 파일명 } }.png" class="shot mx-auto" style="max-height:60vh" />
+<img src="./images/example-flow.svg" alt="입력, 근거 검색, 답변의 세 단계" class="shot mx-auto" style="max-height:60vh" />
 
 <div class="caption mt-5">
 { { 캡션 1줄 — 화면 사실만 담백하게 } }<br/>

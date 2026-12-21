@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 158" role="img" aria-labelledby="title">
+  <title id="title">입력, 근거 검색, 답변의 세 단계</title>
+  <rect width="620" height="158" rx="12" fill="#fff"/>
+  <g fill="#eef3f7" stroke="#bccbda" stroke-width="2">
+    <rect x="27" y="48" width="148" height="63" rx="8"/>
+    <rect x="238" y="48" width="148" height="63" rx="8"/>
+    <rect x="445" y="48" width="148" height="63" rx="8"/>
+  </g>
+  <g fill="#17324d" stroke="#17324d" stroke-width="3">
+    <path d="M191 79h29m-8-8 8 8-8 8M402 79h26m-8-8 8 8-8 8" fill="none"/>
+  </g>
+  <g fill="#17324d" font-family="Pretendard, Noto Sans KR, Noto Sans CJK KR, Malgun Gothic, Apple SD Gothic Neo, sans-serif" font-size="21" font-weight="700" text-anchor="middle">
+    <text x="101" y="87">입력</text><text x="312" y="87">근거 검색</text><text x="519" y="87">답변</text>
+  </g>
+</svg>

@@ -1,5 +1,5 @@
 {
-  "name": "dark-theme-deck",
+  "name": "dark-magenta-deck",
   "private": true,
   "type": "module",
   "scripts": {
@@ -7,10 +7,13 @@
     "build": "slidev export --output slides.pdf"
   },
   "dependencies": {
-    "@slidev/cli": "^52.0.0",
-    "@slidev/theme-default": "^0.25.0"
+    "@slidev/cli": "53.5.2",
+    "@slidev/theme-default": "0.25.0"
   },
   "devDependencies": {
-    "playwright-chromium": "^1.55.0"
+    "playwright-chromium": "1.66.1"
+  },
+  "engines": {
+    "node": ">=22.22.0"
   }
 }

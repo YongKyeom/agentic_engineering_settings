@@ -1,0 +1,47 @@
+{
+  "light": {
+    "label": "화이트·네이비",
+    "background": "#FFFFFF",
+    "text": "#17212B",
+    "muted": "#536276",
+    "heading": "#17324D",
+    "accent": "#17324D",
+    "series": "#356C66",
+    "surface": "#F1F5F8",
+    "border": "#D5DFE8",
+    "tableHeader": "#EDF1F4",
+    "tableHeaderText": "#233443",
+    "alert": "#B42318",
+    "font": "Pretendard"
+  },
+  "dark": {
+    "label": "다크·마젠타",
+    "background": "#0C0D12",
+    "text": "#F4F5F8",
+    "muted": "#A6ACB6",
+    "heading": "#F4F5F8",
+    "accent": "#FF2D78",
+    "series": "#89C3B9",
+    "surface": "#15161E",
+    "border": "#39404F",
+    "tableHeader": "#252933",
+    "tableHeaderText": "#EAEDF4",
+    "alert": "#FFAA9E",
+    "font": "Pretendard"
+  },
+  "warm": {
+    "label": "아이보리·테라코타",
+    "background": "#FAF8F4",
+    "text": "#27231F",
+    "muted": "#62584F",
+    "heading": "#713C2B",
+    "accent": "#713C2B",
+    "series": "#526C59",
+    "surface": "#F0EBE4",
+    "border": "#D8CFC3",
+    "tableHeader": "#EEE8DF",
+    "tableHeaderText": "#493A32",
+    "alert": "#942E24",
+    "font": "Pretendard"
+  }
+}

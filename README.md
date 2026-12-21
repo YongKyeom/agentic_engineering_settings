@@ -121,6 +121,7 @@ Codex, Claude Code, Antigravity 셋업은 Herdr TUI와 각 CLI의 공식 연동�
 | `humanizer` | AI 문체 제거, 자연스러운 산문 |
 | `git-commit-helper` | 커밋 메시지 작성 |
 | `requirements-clarity` | 요구사항 명확화 |
+| `work-plan` | 실행 Plan 작성·갱신·재개, 현재 현황과 근거 관리 |
 | `agent-md-refactor` | AGENTS.md / CLAUDE.md 리팩터 |
 | `skill-judge` | 스킬 검토 및 수정 |
 | `lesson-learned` | 반복 실수에서 규칙 추출 |
@@ -141,15 +142,13 @@ Codex, Claude Code, Antigravity 셋업은 Herdr TUI와 각 CLI의 공식 연동�
 
 `skills/`에는 직접 관리할 custom/third-party skill만 둔다. 공식 system skill이나 공식 플러그인에서 다시 설치할 수 있는 범용 skill은 보관하지 않는다.
 
-새 skill을 추가할 때:
+직접 관리하는 스킬·지침은 다음 순서로 갱신한다.
 
-1. `~/.codex/skills/<skill-name>/` 또는 `~/.claude/skills/<skill-name>/`에 설치하거나 수정한다.
-2. 동작을 확인한다.
-3. 필요한 `agents/`, `assets/`, `references/`, `scripts/`를 포함해 이 레포의 `skills/<skill-name>/` 전체를 복사한다. `__pycache__/` 같은 생성물은 제외한다.
-4. `AGENTS.md`와 `CLAUDE.md`의 Related Skills 섹션에 항목을 추가한다.
-5. 변경사항을 Git으로 commit한다.
-
-수정이 필요하면 원본을 덮어쓰기보다 별도 이름의 custom skill로 복사해서 관리한다.
+1. 이 저장소의 `skills/`와 관련 지침·프로젝트 템플릿을 먼저 수정한다. 새 스킬은 관리 목록과 `AGENTS.md`·`CLAUDE.md`에도 등록한다.
+2. 형식·참조·대표 작업의 동작을 확인한다. 외부 원본의 변경은 의미·권한·로컬 규칙을 보존하는 범위에서 선별 반영한다.
+3. Codex·Claude·Antigravity 전역 설치본에 반영한다. Claude의 `code-review`·`deep-research` 제외와 클라이언트별 설치 경로를 유지한다.
+4. 공유가 필요한 프로젝트의 스킬·지침을 맞춘다. 프로젝트 고유 정책을 보존하고, Codex에서 전역본을 쓰기 위해 프로젝트본을 비활성화한 경우 새 스킬도 같은 정책을 적용한다.
+5. 변경과 검증 결과를 확인하고 승인된 범위에서 로컬 commit한다.
 
 ## Python 프로젝트 템플릿
 

@@ -25,6 +25,7 @@
 | `requirements-clarity` | 기존 문맥을 조사하고 구현을 바꾸는 미결 결정만 확인 | 요구사항·권한·완료 기준의 불확실성 해소 |
 | `skill-judge` | skill의 발동·사용자 의도·권한·실제 동작을 근거로 검수 | 형식 요건과 설계 권고를 구분하는 패키지 리뷰 |
 | `structured-prompt-template` | provider-neutral tagged Jinja2 system prompt 설계·검증 | native Tool calling, OpenAI-compatible API, vLLM, text-only Tool protocol |
+| `work-plan` | 실행 Plan 작성·갱신·재개 | 빈 프로젝트의 초기 계획, 장기 작업의 현재 현황·컨펌 상태·근거 관리 |
 | `writing-clearly-and-concisely` | 의미·정보량을 보존하며 구조와 문장을 명료화 | 문서·커밋 메시지·설명·UI 문구 |
 
 ## 세부 설명
@@ -80,6 +81,9 @@ Skill·Tool manifest의 authority를 분리하고, native schema 중복 없이 �
 파일 경로가 있어도 요구가 모호하면 사용할 수 있고, 큰 작업이어도 이미 명확하면 바로 진행한다.
 점수·반복 질의·별도 PRD 생성은 요구하지 않으며 프로젝트의 기존 기록을 갱신한다.
 
+`work-plan`은 빈 프로젝트의 초기 계획부터 장기 작업의 갱신·재개까지 맡는다.
+현재 기준·상태·다음 행동을 상단에 유지하고 작업 상태와 컨펌 상태를 구분한다. 제품 계약은 정본에, 상세 실행 근거는 프로젝트의 근거 위치에 둔다.
+
 `handoff`는 사용자가 인계·협업 문서를 요청하거나 기존 기록을 갱신하고 작업을 재개할 때 사용한다.
 문맥이 길어졌다는 이유로 새 문서를 만들지 않는다. 장기 작업의 상세 스펙·검증·시행착오는 Plan에 유지하고,
 Handoff에는 현재 단계·차단 사유·다음 조치와 Plan 링크를 남긴다.
@@ -120,7 +124,8 @@ flowchart, sequence diagram, ERD, state diagram과 시스템 구조를 설명하
 
 | 요청 | 우선 적용할 범위 | 추가 연결이 필요한 경우 |
 |---|---|---|
-| 요구가 미정인 구현 | `requirements-clarity`로 관련 문맥과 실제 미결 결정 확인 | 상세 작업은 기존 Plan에 유지 |
+| 요구가 미정인 구현 | `requirements-clarity`로 관련 문맥과 실제 미결 결정 확인 | 여러 단계·세션의 실행 관리는 `work-plan`으로 기존 Plan 갱신 |
+| 초기 실행 계획 / 장기 작업 재개 | `work-plan`으로 목표·범위·완료 기준과 현재 현황 연결 | 구조·계약 결정은 프로젝트의 정본에 기록 |
 | 국소 코드 검토 / 기능 인수 | `code-review` / `packet-review`로 경계를 나눔 | 같은 범위의 광역 검수를 중복하지 않음 |
 | 오래 유지할 기술 선택 / 작업 인계 / 회고 | `decision-record` / `handoff` / `lesson-learned` | 결정·상태·교훈의 정본을 구분하고 요청한 기록만 갱신 |
 | 근거가 필요한 조사 | `deep-research` | 문서 작성·시각화는 결과를 전달하는 데 필요할 때 연결 |

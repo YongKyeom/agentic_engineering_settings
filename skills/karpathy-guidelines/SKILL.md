@@ -44,7 +44,14 @@ First check whether the requested outcome already works without a code change. I
 - Handle realistic failure modes; add defensive code only for conditions supported by the contract or evidence.
 - For a deliberate shortcut within the agreed requirements, record its limit and concrete revisit trigger near the implementation or in the project's designated record. Do not disguise an unmet requirement as a shortcut.
 
-## 4. Verify the Requested Outcome
+## 4. Investigate Failures Before Fixing
+
+- Read the error, reproduce the failure where feasible, and check recent changes. Distinguish code defects from environment, configuration, and external-service failures before choosing what to change.
+- When the cause is unclear, compare working and failing paths and trace inputs and state to the first relevant divergence. Use existing evidence before adding diagnostic instrumentation.
+- State a specific cause hypothesis and use the smallest check that distinguishes it from alternatives. Change one relevant factor at a time; do not stack speculative fixes.
+- If failures repeat without new evidence, or each patch breaks another boundary, stop adding patches and revisit the reproduction, assumptions, and ownership. Continue investigation; ask the user only when a required decision changes scope, authority, or behavior.
+
+## 5. Verify the Requested Outcome
 
 - Choose the narrowest meaningful checks for the success criterion and affected behavior. Follow required project gates.
 - Reuse suitable tests. Add or update focused tests when existing coverage does not establish the changed behavior or reproduce the bug. Test observable contracts, meaningful invariants, and realistic failures, not incidental implementation.
@@ -54,9 +61,10 @@ First check whether the requested outcome already works without a code change. I
 - If checks fail, investigate the failure and revisit assumptions. Do not weaken assertions or remove required validation merely to obtain a passing result.
 - Broaden or repeat checks when failures, further changes, or unresolved impact justify it. Reuse still-valid evidence.
 
-## 5. Communicate Decisions and Evidence
+## 6. Communicate Decisions and Evidence
 
 - Share consequential assumptions, tradeoffs, and blockers while work can still be adjusted.
 - Report what changed and how the outcome was verified. Mention material limitations or unchecked behavior when they affect confidence or next steps.
 
 Adapted from [Karpathy Guidelines](https://github.com/multica-ai/andrej-karpathy-skills/blob/main/skills/karpathy-guidelines/SKILL.md), inspired by [Andrej Karpathy's observations](https://x.com/karpathy/status/2015883857489522876), and [Ponytail](https://github.com/DietrichGebert/ponytail/blob/main/skills/ponytail/SKILL.md).
+Debugging guidance informed by [Systematic Debugging](https://github.com/obra/superpowers/blob/main/skills/systematic-debugging/SKILL.md) (MIT).

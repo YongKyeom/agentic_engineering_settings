@@ -73,7 +73,7 @@ Every delegated task should specify:
 - Keep noisy exploration, long logs, broad searches, and large-file inspection out of the main context when a sub-agent can summarize them.
 - Ask sub-agents for concise findings with file paths, line references, confidence, and residual risks.
 - For long-running work, preserve decisions, assumptions, open risks, and next actions in durable project documents.
-- Use `handoff` before switching threads or when the context is too large to reliably continue.
+- Use `handoff` when the user requests a handoff or when updating an existing continuity note. Before pausing or resuming long-running work, use `work-plan` to keep the active Plan current with evidence, blockers, and the next action.
 
 ### Verification Loop
 
@@ -98,17 +98,18 @@ Always follow `karpathy-guidelines` when writing or modifying any code.
 
 - Use the current user request and applicable project rules to set authority, scope, completion criteria, and record ownership. Apply the relevant skills as the procedures for that work; retain required rules even when they overlap across instruction layers.
 - Resolve action-changing gaps with `requirements-clarity` using existing context first. Use `deep-research` when claims need comparison across original sources, then carry the established evidence into implementation and writing.
-- Apply `karpathy-guidelines` to code and `structured-prompt-template` to tagged/Jinja2 system prompts. Use `writing-clearly-and-concisely` for document structure and wording, and `humanizer` for the necessary voice and style pass while preserving the same facts and uncertainty.
+- Apply `karpathy-guidelines` to code and `structured-prompt-template` to tagged/Jinja2 system prompts. Use `writing-clearly-and-concisely` for drafting, structure, and clarity; use `humanizer` for AI-style phrasing and translationese. Combine them only when both tasks are needed, preserving meaning and voice.
 - Use `code-review` for a local diff or hotfix and `packet-review` for a frozen functional acceptance bundle. Reuse valid evidence rather than repeating the same broad review; the lead owns disposition and final acceptance.
-- Use `decision-record` for durable technical decisions, `handoff` for requested transfers and existing continuity notes, and `lesson-learned` for an evidence-based retrospective. Keep detailed long-running status in the Plan. New default filenames end in `-handoff.md` and `-plan.md` respectively; preserve explicit user filenames and existing names when updating.
+- Use `decision-record` for durable technical decisions, `handoff` for requested transfers and existing continuity notes, and `lesson-learned` for an evidence-based retrospective. Use `work-plan` to create, update, and resume multi-step Plans; replace stale status as work progresses. New default filenames end in `-handoff.md` and `-plan.md` respectively; preserve explicit user filenames and existing names when updating.
 - Use `architecture-docs` to create, update, or audit system architecture documentation. Choose ASCII, Mermaid, tables, or prose according to readability and purpose; apply `mermaid-diagrams` when Mermaid is selected. Keep detail documents only when justified.
-- Apply `mermaid-diagrams` or `excalidraw` according to the chosen diagram format. Use `presentation-slidev` for Slidev deliverables and `dark-theme-pdf` for the specified theme; verify the resulting artifact in its destination.
+- Apply `mermaid-diagrams` or `excalidraw` according to the chosen diagram format. Verify the resulting artifact in its destination.
 - Use `agent-md-refactor` when reorganizing instructions and `skill-judge` when evaluating skill changes. Use `git-commit-helper` for commit-message preparation and review within the user's authorization. Invoking a skill does not authorize additional global changes, commits, publishing, or external messages.
 
 ## Related Skills
 
 - `handoff`: Use for session context transfer and coordination documents with fellow developers or related departments. Put the overview, item summary, priorities, decisions needed, and related documents before item-level details; include diagrams for collaboration. Default file location: `docs/handoff/`. Prefer managed `handoff`; choose `source-command-handoff` only when that legacy skill is explicitly requested.
 - `requirements-clarity`: Use before implementation when scope, constraints, or completion criteria are unclear.
+- `work-plan`: Use to create, update, or resume multi-step execution Plans; keep current status, next actions, blockers, and evidence aligned.
 - `skill-judge`: Use when reviewing or modifying installed skills.
 - `agent-md-refactor`: Use when agent instruction files need progressive disclosure.
 - `humanizer`: Use when prose needs to remove AI-like writing, translationese, or unnatural phrasing.
@@ -118,7 +119,6 @@ Always follow `karpathy-guidelines` when writing or modifying any code.
 - `packet-review`: Use for an integrated read-only review of a frozen functional bundle against its active plan and code-quality contracts. For large packets, partition reviewers by bounded scope and consolidate one verdict; do not add a duplicate broad code review.
 - `decision-record`: Use when a durable technical decision (architecture, module boundary, dependency, storage, API contract, hard-to-reverse direction) has just been made and should be recorded as an ADR in docs/decisions/.
 - `structured-prompt-template`: Use when designing, generating, refactoring, or auditing provider-neutral tagged Jinja2 system prompts, Skill and Tool catalogs, priority rules, or output contracts.
-- `presentation-slidev`: Use when authoring or iteratively refining presentations (thesis defense, side project decks, technical talks) delivered as PDF via Slidev.
 - `code-review`: Use after making changes to review the diff for bugs, type safety, style, security, and maintainability.
 - `deep-research`: Use when researching a topic that requires multiple sources, fact verification, and a structured report with citations.
 - `architecture-docs`: Use for evidence-based system and subsystem architecture documentation, incremental updates, read-only drift audits, and ASCII explanations of software structure.

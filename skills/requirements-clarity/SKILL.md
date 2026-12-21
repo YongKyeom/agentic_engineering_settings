@@ -42,7 +42,7 @@ Scale the result to the task:
 | Feature with a few decisions | Confirmed behavior, relevant constraints, acceptance examples, and remaining blockers |
 | Requested specification or sustained project work | Update the existing specification or Plan with the settled contract and open decisions |
 
-Follow the project's document locations, language, and ownership rules. Keep detailed specifications and current state in their existing source of truth. A Handoff should point to the Plan when the Plan owns those details; do not create a separate PRD or Handoff merely because this skill was invoked.
+Follow the project's document locations, language, and ownership rules. Record agreed changes to existing contracts in the active Plan with their source and scope; distinguish the current specification from the intended change. Reflect lasting contracts in the project's shared sources with implementation. Use `work-plan` for ongoing tracking. A Handoff points to the Plan rather than copying its detail; this skill alone requires no new PRD, Plan, or Handoff.
 
 When a detailed specification is useful, include only relevant material:
 

@@ -48,6 +48,12 @@ A list of publications can be necessary evidence. Delete it only if the requeste
 >
 > Keep: 이 결과는 인과관계가 아니라 상관관계를 보여 준다.
 
+**Staged fragments and repeated closers.** Combine short sentences that merely stretch out one claim. Remove a closing slogan that repeats the result; retain a consequence or deliberate rhythm that adds meaning.
+
+> Before: 응답 시간이 줄었습니다. 작은 변화가 아닙니다. 이것이 진짜 개선입니다.
+>
+> After: 응답 시간이 줄었습니다.
+
 **Groups of three, synonym cycling, and false ranges.** Retain every real list item. Repeat the same technical term instead of cycling through near-synonyms. Turn a false “from X to Y” range into a list only when it denotes topics rather than actual endpoints or an intentional figure of speech.
 
 > Before: 이 문서는 설치, 문제 해결, 계정 설정의 세 가지 주제에 대한 내용을 다룹니다.

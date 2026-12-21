@@ -13,6 +13,8 @@ In case of a conflict, the following order of precedence applies:
 4. [Architecture](docs/architecture.md) and [architecture design rules](docs/agentic-engineering.md#architecture-and-design-rules)
 5. ...
 
+Plan의 우선순위는 현재 작업의 확정 변경안에 적용한다. 현재 설계·변경 목표·미확정 제안을 구분하고, 지속할 결정·스펙은 구현과 함께 ADR·Architecture에 반영한다.
+
 ## Project Defaults
 
 - Use Korean for user-facing explanations unless the user requests another language.
@@ -90,7 +92,7 @@ The rules below are sufficient for everyday work. [Agentic Engineering](docs/age
 - Before editing, reconcile current user direction, the relevant Plan/Handoff, ADRs, and code. Define the smallest useful scope and verifiable completion criteria.
 - When RTK is installed, use explicit RTK-native commands; use `rtk proxy <command>` when exact output or wrapper limitations require it. Otherwise use the equivalent standard command.
 - Preserve user edits and intended module boundaries. Review the whole semantic diff, including moves, merge-commit changes, callers, serialization, and shared fixtures. For rebase divergence, compare original and rewritten commits before deciding how to integrate. Never revert unrelated work without explicit permission.
-- Update existing records as work progresses: short tasks in Handoff; long-running specifications, ownership, status, and lessons in the Plan. Create a separate Handoff only at the user's request.
+- Update existing records as work progresses: short tasks in Handoff; use `work-plan` for long-running work. Replace stale status at work boundaries; keep the current baseline, verdict, next action, and blockers at the top. Create a separate Handoff only at the user's request.
 - Verify claims against actual commands and artifacts. Trace model Tool calls through execution before choosing an instruction fix or a code fix. Do not reconstruct unverified business rules in code, prompts, or Mock. Recheck risky or unsupported boundaries narrowly; do not repeat valid checks mechanically.
 
 ### Delegation and Models
@@ -139,7 +141,8 @@ Skills support these rules; current project instructions take precedence.
 | System prompts and model-facing contracts | `structured-prompt-template`: keep prompt structure, schema ownership, and provider contracts explicit |
 | Local diff or hotfix review | `code-review`: identify concrete defects and apply fixes only within the requested mode |
 | Frozen functional acceptance bundle | `packet-review`: review Plan alignment and implementation together; reuse valid evidence instead of repeating the same broad review |
-| Document structure and wording | `writing-clearly-and-concisely` and `humanizer`: improve clarity and natural phrasing while preserving facts, conditions, uncertainty, and authorial voice |
+| Execution planning and progress | `work-plan`: keep the active Plan current across work bundles and sessions; preserve acceptance, evidence, and resume conditions |
+| Document structure and wording | `writing-clearly-and-concisely`: draft and clarify prose; use `humanizer` for AI-style phrasing and translationese. Combine only when both are needed; preserve meaning and voice |
 | System architecture documentation | `architecture-docs`: create, update, or audit evidence-based Markdown; use readable ASCII/Mermaid and split only independently useful subsystem designs |
 | Durable technical decisions | `decision-record`: update a related ADR first and record the settled rationale and impact |
 | Requested transfer or existing continuity note | `handoff`: keep current stage, evidence, blockers, and next action; detailed long-running work stays in the Plan |
@@ -205,7 +208,7 @@ Google 스타일 + `Args`/`Returns`/`Raises`/`Side Effects`는 기본이고, 여
 
 - **폴더별 README**: `src/.../README.md` — 그 폴더의 책임, 모듈 지도, 진입점, 의존 방향
 - **루트 README**: 시스템 전체 관점. 문제 정의, 아키텍처, 시작 방법
-- **사람이 읽는 문서다.** AI 문체(과장된 형용사, 불필요한 병렬 구조, "~을 통해" 남발)를 쓰지 않는다. `humanizer`·`writing-clearly-and-concisely` 스킬을 적용한다
+- **사람이 읽는 문서다.** AI 문체(과장된 형용사, 불필요한 병렬 구조, "~을 통해" 남발)를 쓰지 않는다. 구조·명료성에는 `writing-clearly-and-concisely`, AI 말투·번역투 교정에는 `humanizer`를 적용한다
 - **시각 자료 적극 활용**: 구조를 먼저 이해할 수 있도록 아스키 다이어그램, Mermaid(시스템 컨텍스트, 시퀀스, 상태 전이도 등)를 적극적으로 포함한다
 - 루트 README는 전체 시스템을 아는 주체가 쓴다. 모듈 docstring은 해당 모듈만 주로 보면 되므로 분업 가능하다
 - 폴더 README는 소스를 열지 않아도 목적·책임·주요 흐름·의존 방향·분업 경계를 이해할 수 있게 쓴다. 필요한 정보는 `__init__.py` docstring과 겹쳐도 된다.

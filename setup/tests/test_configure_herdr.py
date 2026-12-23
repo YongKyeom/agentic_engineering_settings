@@ -123,6 +123,8 @@ class ConfigureHerdrTests(unittest.TestCase):
                 '[keys]\nprefix = "ctrl+a"\nfocus_pane_left = "prefix+x"\n'
                 '[[keys.command]]\nkey = "prefix+z"\ntype = "pane"\ncommand = "pwd"\n'
                 '[[keys.command]]\nkey = "prefix+m"\ntype = "pane"\ncommand = "top"\n'
+                '[[keys.command]]\nkey = "prefix+shift+f"\ntype = "plugin_action"\n'
+                'command = "persiyanov.reviewr.open"\ndescription = "reviewr diff"\n'
                 '[ui]\npane_scrollbars = true\n[ui.toast]\ndelivery = "terminal"\n'
             )
             codex = home / "custom codex"
@@ -163,7 +165,7 @@ class ConfigureHerdrTests(unittest.TestCase):
             self.assertIn("# keep my comment", config.read_text())
             self.assertEqual(parsed["theme"]["name"], "dracula")
             self.assertFalse(parsed["terminal"]["kitty_graphics"])
-            self.assertEqual(parsed["terminal"]["new_cwd"], "current")
+            self.assertEqual(parsed["terminal"]["new_cwd"], "follow")
             self.assertEqual(parsed["keys"]["prefix"], "ctrl+a")
             self.assertEqual(parsed["keys"]["command"][0]["command"], "pwd")
             self.assertEqual(parsed["keys"]["command"][1], {
@@ -174,12 +176,20 @@ class ConfigureHerdrTests(unittest.TestCase):
                 {
                     "prefix+shift+m": "ray.plugin-manager.open",
                     "prefix+shift+s": "herdr-projects.open",
-                    "prefix+shift+f": "persiyanov.reviewr.open",
+                    "prefix+shift+f": (
+                        "herdr plugin pane open --plugin persiyanov.reviewr "
+                        "--entrypoint pane --placement tab --focus"
+                    ),
                     "prefix+shift+v": "dev.volpestyle.mermaid-preview.open",
                     "prefix+shift+e": "herdr-file-viewer.open-file-viewer-tab",
                     "prefix+shift+g": "herdr tab new -- lazygit",
                 },
             )
+            reviewer_binding = next(
+                command for command in parsed["keys"]["command"]
+                if command["key"] == "prefix+shift+f"
+            )
+            self.assertEqual(reviewer_binding["type"], "shell")
             self.assertFalse(parsed["onboarding"])
             self.assertEqual(parsed["ui"], {
                 "tab_bar_position": "top",

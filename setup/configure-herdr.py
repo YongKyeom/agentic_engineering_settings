@@ -66,7 +66,8 @@ def merge_plugin_keybindings(document: dict) -> None:
     commands = keys.setdefault("command", tomlkit.aot())
     reviewer_command = (
         "herdr plugin pane open --plugin persiyanov.reviewr "
-        "--entrypoint pane --placement tab --focus"
+        "--entrypoint pane --placement tab --focus "
+        '--cwd "$HERDR_ACTIVE_PANE_CWD"'
     )
     for key, action_type, action, description in (
         ("prefix+shift+m", "plugin_action", "ray.plugin-manager.open", "Plugin Manager"),

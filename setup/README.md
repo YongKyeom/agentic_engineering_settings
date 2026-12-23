@@ -136,7 +136,7 @@ macOS·Linux를 대상으로 하며 `uv`가 필요하다. zsh, htop, Python 3, H
 | --- | --- | --- | --- |
 | [Plugin Manager](https://github.com/speardragon/herdr-plugin-manager/tree/v0.6.0) | `v0.6.0` | `prefix+shift+m` | `herdr plugin action invoke open --plugin ray.plugin-manager` |
 | [Shepherdr](https://github.com/eliasstravik/shepherdr/tree/v2.0.0) | `v2.0.0` | `prefix+shift+s` | `herdr plugin action invoke open --plugin herdr-projects` |
-| [reviewr](https://github.com/persiyanov/herdr-reviewr/tree/v0.52.2) | `v0.52.2` | `prefix+shift+f` | `herdr plugin pane open --plugin persiyanov.reviewr --entrypoint pane --placement tab --focus` |
+| [reviewr](https://github.com/persiyanov/herdr-reviewr/tree/v0.52.2) | `v0.52.2` | `prefix+shift+f` | `herdr plugin pane open --plugin persiyanov.reviewr --entrypoint pane --placement tab --focus --cwd "$HERDR_ACTIVE_PANE_CWD"` |
 | [Herdr Mermaid Preview](https://github.com/Volpestyle/herdr-plugin-mermaid-preview/tree/b5c88991c5cc76d3887a3ae028dcedc438cce88f) | `b5c8899` | `prefix+shift+v` | `herdr plugin action invoke dev.volpestyle.mermaid-preview.open` |
 | [herdr-file-viewer](https://github.com/smarzban/herdr-file-viewer/tree/d17a068ee753daf5ba205bafd59c130b81b8c6c0) | `v1.18.0` | `prefix+shift+e` | `herdr plugin action invoke open-file-viewer-tab --plugin herdr-file-viewer` |
 
@@ -148,7 +148,7 @@ Prefix를 누르고 뗀 뒤 Shift와 각 글자를 누른다. 기본 Prefix는 `
 
 Mermaid Preview는 Codex 또는 Claude Code 세션의 Mermaid 코드 블록을 Herdr 탭에 표시한다. Node.js 22.12 이상이 필요하며, 에이전트별 Herdr 세션 연동은 `./setup/herdr.sh codex` 또는 `./setup/herdr.sh claude`에서 설치한다. TUI에서 보려면 Kitty 그래픽을 지원하는 터미널(예: Ghostty)이 필요하다. 설정 스크립트는 `[experimental] kitty_graphics = true`를 켠다. 처음 활성화한 뒤에는 Herdr 클라이언트를 한 번 분리했다가 다시 연결해야 그래픽 지원을 협상한다. 단축키 대신 `herdr plugin action invoke dev.volpestyle.mermaid-preview.open`으로 직접 열 수도 있다.
 
-`herdr plugin list`로 설치 상태를 확인할 수 있다. Shepherdr 2.0은 새 Herdr 서버에서 로컬 웹 보드를 시작한다. 기존 세션에서도 `open` 액션으로 보드를 열 수 있다. 원격 접근은 Shepherdr에서 별도로 설정한다. reviewr는 `prefix+shift+f`로 새 탭에서 열리며, `s` 키는 같은 워크스페이스에서 Herdr가 인식한 에이전트의 입력창에 댓글을 붙여넣는다. 입력창에서 내용을 검토한 뒤 제출한다. [Herdr 플러그인 문서](https://herdr.dev/tui/docs/plugins/), [reviewr 사용법](https://github.com/persiyanov/herdr-reviewr/tree/v0.52.2#quick-start).
+`herdr plugin list`로 설치 상태를 확인할 수 있다. Shepherdr 2.0은 새 Herdr 서버에서 로컬 웹 보드를 시작한다. 기존 세션에서도 `open` 액션으로 보드를 열 수 있다. 원격 접근은 Shepherdr에서 별도로 설정한다. reviewr는 `prefix+shift+f`로 활성 패널의 경로를 이어받아 새 탭에서 열리며, `s` 키는 같은 워크스페이스에서 Herdr가 인식한 에이전트의 입력창에 댓글을 붙여넣는다. 입력창에서 내용을 검토한 뒤 제출한다. [Herdr 플러그인 문서](https://herdr.dev/tui/docs/plugins/), [reviewr 사용법](https://github.com/persiyanov/herdr-reviewr/tree/v0.52.2#quick-start).
 
 ### 기본 설정
 
@@ -211,7 +211,7 @@ kitty_graphics = true
 
 새 프로젝트 세션의 첫 터미널은 `herdr`를 실행한 디렉터리에서 시작한다. 같은 프로젝트에 다시 연결하면 기존 패널과 작업 경로를 복원한다. `herdr config check` 같은 인자가 있는 명령과 `--session` 지정은 그대로 전달한다. Herdr 패널 안이거나 `HERDR_SESSION`·`HERDR_SOCKET_PATH`로 대상을 정한 경우에도 자동 선택을 건너뛴다. 기존 공용 세션은 보존하며 `command herdr`로 연결할 수 있다.
 
-`new_cwd = "follow"`는 새 패널과 탭이 호출한 원본 패널의 작업 디렉터리를 이어받게 한다. reviewer도 현재 활성 패널의 경로에서 새 탭으로 열린다. [공식 설정 문서](https://herdr.dev/tui/docs/configuration/#terminal-defaults)에 각 정책이 정리되어 있다.
+`new_cwd = "follow"`는 새 패널과 탭이 호출한 원본 패널의 작업 디렉터리를 이어받게 한다. 단, plugin pane 명령은 플러그인 루트를 실행 기준 경로로 사용할 수 있으므로 이 정책만으로 경로 상속을 기대하면 안 된다. reviewer 단축키는 Herdr가 custom command에 제공하는 `HERDR_ACTIVE_PANE_CWD`를 `--cwd`로 명시해 활성 패널 경로를 전달한다. [Herdr 설정 문서](https://herdr.dev/tui/docs/configuration/#terminal-defaults), [plugin pane CLI](https://herdr.dev/tui/docs/cli-reference/#plugins)에 관련 옵션이 설명되어 있다.
 
 `shell_mode = "auto"`는 macOS에서 로그인 셸을 사용한다. 기존 패널의 셸과 디렉터리는 그대로이며 새로 만드는 패널부터 기본값을 사용한다. `prefix`는 기존 설정을 보존하며, 미설정 시 `Ctrl+b`다. 따라서 기본 설정에서는 `Ctrl+b` 다음 `h/j/k/l` 또는 방향키로 이동한다. tmux 안에서 중첩 실행하면 같은 prefix를 먼저 tmux가 받으므로 tmux의 전달 키를 사용하거나 둘 중 하나의 prefix를 변경한다.
 

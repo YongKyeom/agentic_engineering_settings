@@ -178,7 +178,8 @@ class ConfigureHerdrTests(unittest.TestCase):
                     "prefix+shift+s": "herdr-projects.open",
                     "prefix+shift+f": (
                         "herdr plugin pane open --plugin persiyanov.reviewr "
-                        "--entrypoint pane --placement tab --focus"
+                        "--entrypoint pane --placement tab --focus "
+                        '--cwd "$HERDR_ACTIVE_PANE_CWD"'
                     ),
                     "prefix+shift+v": "dev.volpestyle.mermaid-preview.open",
                     "prefix+shift+e": "herdr-file-viewer.open-file-viewer-tab",

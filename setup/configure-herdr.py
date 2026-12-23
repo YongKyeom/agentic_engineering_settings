@@ -64,15 +64,29 @@ def merge_codex_terminal_environment(document: dict) -> None:
 def merge_plugin_keybindings(document: dict) -> None:
     keys = document.setdefault("keys", tomlkit.table())
     commands = keys.setdefault("command", tomlkit.aot())
+    reviewer_command = (
+        "herdr plugin pane open --plugin persiyanov.reviewr "
+        "--entrypoint pane --placement tab --focus "
+        '--cwd "$HERDR_ACTIVE_PANE_CWD"'
+    )
     for key, action_type, action, description in (
         ("prefix+shift+m", "plugin_action", "ray.plugin-manager.open", "Plugin Manager"),
         ("prefix+shift+s", "plugin_action", "herdr-projects.open", "Shepherdr"),
-        ("prefix+shift+f", "plugin_action", "persiyanov.reviewr.open", "reviewr diff"),
+        ("prefix+shift+f", "shell", reviewer_command, "reviewr in new tab"),
         ("prefix+shift+v", "plugin_action", "dev.volpestyle.mermaid-preview.open", "Mermaid preview"),
         ("prefix+shift+e", "plugin_action", "herdr-file-viewer.open-file-viewer-tab", "open file viewer in tab"),
         ("prefix+shift+g", "shell", "herdr tab new -- lazygit", "open lazygit in new tab"),
     ):
-        if any(command.get("key") == key for command in commands) or any(
+        existing = next((command for command in commands if command.get("key") == key), None)
+        if existing is not None:
+            if (
+                key == "prefix+shift+f"
+                and existing.get("type") == "plugin_action"
+                and existing.get("command") == "persiyanov.reviewr.open"
+            ):
+                existing.update(type=action_type, command=action, description=description)
+            continue
+        if any(
             value == key or (isinstance(value, list) and key in value)
             for setting, value in keys.items()
             if setting != "command"
@@ -95,7 +109,7 @@ def main() -> None:
     terminal = document.setdefault("terminal", tomlkit.table())
     terminal["default_shell"] = shutil.which("zsh") or sys.exit("zsh not found")
     terminal["shell_mode"] = "auto"
-    terminal["new_cwd"] = "current"
+    terminal["new_cwd"] = "follow"
     keys = document.setdefault("keys", tomlkit.table())
     for direction, letter in (("left", "h"), ("down", "j"), ("up", "k"), ("right", "l")):
         keys[f"focus_pane_{direction}"] = [f"prefix+{letter}", f"prefix+{direction}"]

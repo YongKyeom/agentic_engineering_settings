@@ -81,7 +81,9 @@ description: Create or update an ADR for a durable architecture, module-boundary
 
 ## 6. 개정 이력
 
-- YYYY-MM-DD: 신설.
+| 날짜 | 바뀐 결정과 이유 | 적용 범위 |
+|---|---|---|
+| YYYY-MM-DD | 신설: <결정의 핵심과 결정한 이유> | <ADR 전체 또는 해당 결정/범위> |
 ```
 
 작성 원칙:
